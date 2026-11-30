@@ -67,7 +67,7 @@ jobs:
           --health-retries 30
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.3.3  # no moving major tag; pin an exact version
+      - uses: astral-sh/setup-uv@v10.4.0  # no moving major tag; pin an exact version
       - uses: actions/setup-node@v7
         with:
           node-version: 26
