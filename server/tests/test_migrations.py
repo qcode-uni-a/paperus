@@ -5,7 +5,9 @@ import json
 import uuid
 from collections.abc import Iterator
 from datetime import UTC, datetime
+from pathlib import Path
 
+import procrastinate
 import pytest
 from alembic import command
 from alembic.autogenerate import compare_metadata
@@ -594,3 +596,89 @@ def test_0027_marks_the_pdfs_whose_figures_are_embedded(
         text("SELECT blob_sha256, model FROM embedded_figures ORDER BY model")
     ).all()
     assert [tuple(m) for m in marked] == [(current, "a")]
+
+
+def test_0028_gives_waiting_jobs_a_lock_mode(db: Session, database_url: str) -> None:
+    """Jobs waiting under procrastinate 3.10's schema keep their lock and get
+    3.12's lock mode; down again, they are still there."""
+    config = Config(SERVER_DIR / "alembic.ini")
+    config.set_main_option("sqlalchemy.url", database_url)
+    db.close()
+    command.downgrade(config, "0027")
+    [job] = db.execute(
+        text(
+            "SELECT procrastinate_defer_jobs_v1(ARRAY[ROW('text',"
+            " 'paperus:extract_text', 0, 'a file', NULL, '{}', NULL)"
+            "::procrastinate_job_to_defer_v1])"
+        )
+    ).scalar_one()
+    db.commit()
+    db.close()
+    command.upgrade(config, "head")
+    row = db.execute(
+        text("SELECT lock, lock_mode FROM procrastinate_jobs WHERE id = :id"),
+        {"id": job},
+    ).one()
+    assert tuple(row) == ("a file", "ordered")
+    db.close()
+    command.downgrade(config, "0027")
+    assert (
+        db.execute(
+            text("SELECT lock FROM procrastinate_jobs WHERE id = :id"), {"id": job}
+        ).scalar_one()
+        == "a file"
+    )
+    db.close()
+    command.upgrade(config, "head")
+    db.execute(text("DELETE FROM procrastinate_jobs WHERE id = :id"), {"id": job})
+    db.commit()
+
+
+PROCRASTINATE_OBJECTS = """
+SELECT 'function ' || p.oid::regprocedure::text || ' '
+       || md5(regexp_replace(p.prosrc, '[[:space:]]+', ' ', 'g')) FROM pg_proc p
+  JOIN pg_namespace n ON n.oid = p.pronamespace
+ WHERE n.nspname = :schema AND p.proname LIKE 'procrastinate%'
+UNION ALL
+SELECT 'type ' || t.typname FROM pg_type t
+  JOIN pg_namespace n ON n.oid = t.typnamespace
+ WHERE n.nspname = :schema AND t.typname LIKE 'procrastinate%'
+   AND t.typtype IN ('e', 'c')
+UNION ALL
+SELECT 'column ' || c.table_name || '.' || c.column_name || ' ' || c.data_type
+  FROM information_schema.columns c
+ WHERE c.table_schema = :schema AND c.table_name LIKE 'procrastinate%'
+UNION ALL
+SELECT 'index ' || replace(indexdef, :schema || '.', '') FROM pg_indexes
+ WHERE schemaname = :schema AND tablename LIKE 'procrastinate%'
+"""
+
+
+def test_the_job_queue_has_the_schema_of_the_installed_procrastinate(
+    db: Session,
+) -> None:
+    """After an update of procrastinate that changes its schema, this fails
+    until a migration brings its migration files (as 0028 does)."""
+    schema = (Path(procrastinate.__file__).parent / "sql" / "schema.sql").read_text()
+    db.execute(text("DROP SCHEMA IF EXISTS fresh_procrastinate CASCADE"))
+    db.execute(text("CREATE SCHEMA fresh_procrastinate"))
+    db.execute(text("SET LOCAL search_path TO fresh_procrastinate, public"))
+    # Straight to psycopg: without parameters it leaves the % in LIKE alone.
+    psycopg = db.connection().connection.driver_connection
+    assert psycopg is not None
+    psycopg.execute(schema)
+    try:
+        objects = {
+            name: set(
+                db.execute(text(PROCRASTINATE_OBJECTS), {"schema": name}).scalars()
+            )
+            for name in ("public", "fresh_procrastinate")
+        }
+    finally:
+        db.rollback()
+    # Names print with their schema when it is not the first in the path.
+    public, fresh = (
+        {o.replace(f"{name}.", "") for o in objects[name]}
+        for name in ("public", "fresh_procrastinate")
+    )
+    assert public == fresh
