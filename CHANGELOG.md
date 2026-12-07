@@ -58,6 +58,10 @@
 - **The PDF icon for journal versions without their PDF**: a paper whose
   journal version is shown but whose PDF is the preprint's now has its
   PDF icon in the list, as its page already had.
+- **Groups say why a change of roles was refused**: e.g. making the only
+  admin of a group a member ("the group needs another admin first");
+  the message vanished at once before, and the role picked stayed in the
+  list as if it had worked. Now the message stays and the role goes back.
 
 ## 0.1.5 (2026-11-14)
 
