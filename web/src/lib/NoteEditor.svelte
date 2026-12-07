@@ -317,8 +317,10 @@
 						onclick={() => {
 							writing = false;
 							save();
-						}}>Read</button
+						}}
 					>
+						Read
+					</button>
 				</div>
 			{/if}
 			{#if isShared(note.library_id)}<SharedIcon owner={note.library_id} />{/if}
@@ -362,23 +364,27 @@
 				<a
 					href="{resolve('/items/[id]', { id: paper.item_id })}{paper.page
 						? `?page=${paper.page}`
-						: ''}"><Title text={paper.title} />{paper.page ? `, page ${paper.page}` : ''}</a
+						: ''}"
 				>
+					<Title text={paper.title} />{paper.page ? `, page ${paper.page}` : ''}
+				</a>
 				{#if writable}<button
 						class="remove"
 						aria-label="Not about {plainTitle(paper.title)}"
 						title="Not about this paper"
-						onclick={() => unlink(paper.item_id)}>×</button
-					>{/if}
+						onclick={() => unlink(paper.item_id)}
+					>
+						×
+					</button>{/if}
 			</span>
 		{/each}
 		{#if writable}
-			<button class="add" onclick={openPicker}
-				>{note.items.length ? '+ Paper' : '+ About a paper'}</button
-			>
+			<button class="add" onclick={openPicker}>
+				{note.items.length ? '+ Paper' : '+ About a paper'}
+			</button>
 			{#if writableLibraries().length > 1}
-				<label class="owner"
-					>Owner
+				<label class="owner">
+					Owner
 					<select value={note.library_id} onchange={(event) => chooseOwner(event.currentTarget)}>
 						{#each writableLibraries() as library (library.id)}
 							<option value={library.id}>{libraryName(library.id)}</option>
@@ -440,9 +446,9 @@
 					{#each revisions as revision (revision.id)}
 						<li>
 							<button aria-pressed={shown?.id === revision.id} onclick={() => (shown = revision)}>
-								{revision.written_by ?? 'Someone'}<small
-									>{formatDateTime(revision.written_at)}</small
-								>
+								{revision.written_by ?? 'Someone'}<small>
+									{formatDateTime(revision.written_at)}
+								</small>
 							</button>
 						</li>
 					{/each}
@@ -453,9 +459,9 @@
 		<div class="buttons">
 			<button onclick={() => historyDialog?.close()}>Close</button>
 			{#if shown && writable}
-				<button class="primary" onclick={() => shown && bringBack(shown)}
-					>Bring this version back</button
-				>
+				<button class="primary" onclick={() => shown && bringBack(shown)}>
+					Bring this version back
+				</button>
 			{/if}
 		</div>
 	</dialog>

@@ -111,18 +111,18 @@
 			{#each unreadable as file (file.file_id)}
 				<li>
 					<div class="what">
-						<a href={resolve('/items/[id]', { id: file.item_id })}
-							><Title text={file.item_title} /></a
-						>
+						<a href={resolve('/items/[id]', { id: file.item_id })}>
+							<Title text={file.item_title} />
+						</a>
 						<span class="muted">{file.filename}</span>
 						<span>{readingProblem(file.error)}</span>
 						{#if file.error}<small class="muted" title={file.error}>{file.error}</small>{/if}
 						{#if problems[file.file_id]}<small class="error">{problems[file.file_id]}</small>{/if}
 					</div>
 					<div class="actions">
-						<a href={apiHref(`/api/files/${file.file_id}/content`)} target="_blank" rel="noopener"
-							>Open file</a
-						>
+						<a href={apiHref(`/api/files/${file.file_id}/content`)} target="_blank" rel="noopener">
+							Open file
+						</a>
 						{#if file.writable && !retried[file.file_id]}
 							{#if file.can_download}
 								<button
@@ -134,9 +134,9 @@
 									{downloading === file.file_id ? 'Downloading…' : 'Download again'}
 								</button>
 							{:else}
-								<a class="button" href={resolve('/items/[id]', { id: file.item_id })}
-									>Upload a good copy</a
-								>
+								<a class="button" href={resolve('/items/[id]', { id: file.item_id })}>
+									Upload a good copy
+								</a>
 							{/if}
 							<button onclick={() => readAgain(file)}>Read again</button>
 						{:else if retried[file.file_id]}

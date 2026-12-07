@@ -17,8 +17,9 @@
 </script>
 
 <li>
-	{#if isShared(note.library_id)}<span class="corner"><SharedIcon owner={note.library_id} /></span
-		>{/if}
+	{#if isShared(note.library_id)}<span class="corner">
+			<SharedIcon owner={note.library_id} />
+		</span>{/if}
 	<a class="title" href={resolve('/notes/[id]', { id: note.id })}>
 		<NoteIcon size={18} />
 		<span>{note.title || 'Untitled note'}</span>
@@ -26,11 +27,13 @@
 	{#if note.excerpt}<p class="excerpt">{note.excerpt}</p>{/if}
 	<p class="meta">
 		{#if about && note.items.length}
-			<span
-				>About {#each note.items as paper, i (paper.item_id)}{i ? ', ' : ''}<a
-						href={resolve('/items/[id]', { id: paper.item_id })}><Title text={paper.title} /></a
-					>{/each}</span
-			>
+			<span>
+				About {#each note.items as paper, i (paper.item_id)}{i ? ', ' : ''}<a
+						href={resolve('/items/[id]', { id: paper.item_id })}
+					>
+						<Title text={paper.title} />
+					</a>{/each}
+			</span>
 		{/if}
 		<span>{note.changed_by ? `${note.changed_by}, ` : ''}{ago(note.changed_at)}</span>
 	</p>

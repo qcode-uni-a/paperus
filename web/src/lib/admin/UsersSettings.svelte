@@ -171,10 +171,10 @@
 				<div class="person">
 					<span>
 						<strong>{user.username}</strong>
-						<small
-							>deactivated {ago(user.deactivated_at ?? '')}, {user.papers}
-							{user.papers === 1 ? 'paper' : 'papers'}</small
-						>
+						<small>
+							deactivated {ago(user.deactivated_at ?? '')}, {user.papers}
+							{user.papers === 1 ? 'paper' : 'papers'}
+						</small>
 					</span>
 					<button onclick={() => choose(user)} aria-expanded={open === user.id}>
 						{open === user.id ? 'Cancel' : 'Hand over…'}
@@ -186,14 +186,14 @@
 						<select bind:value={target} aria-label="New owner">
 							<option value="">To…</option>
 							<optgroup label="A group">
-								{#each groups as group (group.id)}<option value="group:{group.id}"
-										>{group.name}</option
-									>{/each}
+								{#each groups as group (group.id)}<option value="group:{group.id}">
+										{group.name}
+									</option>{/each}
 							</optgroup>
 							<optgroup label="A person">
-								{#each receivers as person (person.id)}<option value="user:{person.id}"
-										>{person.username}</option
-									>{/each}
+								{#each receivers as person (person.id)}<option value="user:{person.id}">
+										{person.username}
+									</option>{/each}
 							</optgroup>
 						</select>
 						<button class="primary" disabled={!target || busy} onclick={() => give(user)}>

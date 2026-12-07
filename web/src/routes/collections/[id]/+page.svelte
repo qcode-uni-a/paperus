@@ -114,9 +114,9 @@
 						</button>
 						<hr />
 					{/if}
-					<button role="menuitem" onclick={togglePin}
-						>{collection.pinned ? 'Unpin from the sidebar' : 'Pin to the sidebar'}</button
-					>
+					<button role="menuitem" onclick={togglePin}>
+						{collection.pinned ? 'Unpin from the sidebar' : 'Pin to the sidebar'}
+					</button>
 					{#if canKeep}
 						{@const kept = keeping.collections.includes(id)}
 						<button
@@ -133,24 +133,27 @@
 					<button
 						role="menuitem"
 						onclick={() => downloadCitations({ collection: id, nested: includeInside }, 'bibtex')}
-						>Export BibTeX</button
 					>
+						Export BibTeX
+					</button>
 					<button
 						role="menuitem"
 						onclick={() => downloadCitations({ collection: id, nested: includeInside }, 'csl-json')}
-						>Export CSL-JSON</button
 					>
+						Export CSL-JSON
+					</button>
 					<button
 						role="menuitem"
 						onclick={() => goto(`${resolve('/settings')}?open=export&export=${id}`)}
-						>Export with files and notes…</button
 					>
+						Export with files and notes…
+					</button>
 					{#if writable}
 						<hr />
 						<button role="menuitem" onclick={writeNote}>New note here</button>
-						<button role="menuitem" onclick={() => editDialog?.open()}
-							>{collection.rules ? 'Edit rules' : 'Edit'}</button
-						>
+						<button role="menuitem" onclick={() => editDialog?.open()}>
+							{collection.rules ? 'Edit rules' : 'Edit'}
+						</button>
 						<button role="menuitem" class="danger" onclick={remove}>Delete</button>
 					{/if}
 				</MenuButton>

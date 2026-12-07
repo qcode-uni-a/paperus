@@ -112,21 +112,21 @@
 		{#each pairs as pair (pair.keep.id + pair.merge.id)}
 			<li>
 				<div class="reasons">
-					{#each pair.reasons as reason (reason)}<span class="badge"
-							>{REASONS[reason] ?? reason}</span
-						>{/each}
+					{#each pair.reasons as reason (reason)}<span class="badge">
+							{REASONS[reason] ?? reason}
+						</span>{/each}
 				</div>
 				<div class="cards">
 					{#each [pair.keep, pair.merge] as item, index (item.id)}
 						{#if index === 1}<span class="arrow" aria-hidden="true">←</span>{/if}
 						<article class:recommended={index === 0}>
-							<span class="role"
-								>{index === 0
+							<span class="role">
+								{index === 0
 									? 'Keep this one'
 									: pair.can_merge
 										? 'Merged into it, then to the trash'
-										: 'The other one'}</span
-							>
+										: 'The other one'}
+							</span>
 							<div class="title">
 								<a href={resolve('/items/[id]', { id: item.id })}><Title text={item.title} /></a>
 								{#if isShared(item.library_id)}<SharedIcon owner={item.library_id} size={13} />{/if}

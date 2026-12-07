@@ -235,8 +235,8 @@
 		</div>
 
 		{#if attaching}
-			<label class="as"
-				>Attach as its
+			<label class="as">
+				Attach as its
 				<select bind:value={as}>
 					<option value="code">code</option>
 					<option value="data">data</option>
@@ -268,13 +268,13 @@
 								<li class={step.action}>
 									{@render mark(step.action)}
 									<span class="name">{step.name}</span>
-									<span class="what"
-										>{step.action === 'move'
+									<span class="what">
+										{step.action === 'move'
 											? 'moves over'
 											: step.action === 'already'
 												? 'already there'
-												: step.reason}</span
-									>
+												: step.reason}
+									</span>
 								</li>
 							{/each}
 						</ul>
@@ -282,27 +282,27 @@
 				{/if}
 			{/each}
 		{/if}
-		<button class="link back" onclick={() => ((chosen = null), (steps = null))}
-			>Choose another paper</button
-		>
+		<button class="link back" onclick={() => ((chosen = null), (steps = null))}>
+			Choose another paper
+		</button>
 	{/if}
-	<button class="link back" onclick={() => switchTo(!attaching)}
-		>{attaching
+	<button class="link back" onclick={() => switchTo(!attaching)}>
+		{attaching
 			? 'The same paper twice? Merge instead'
-			: 'Not the same paper but its code or data? Attach instead'}</button
-	>
+			: 'Not the same paper but its code or data? Attach instead'}
+	</button>
 
 	{#if error}<p class="error">{error}</p>{/if}
 	<div class="buttons">
 		<button type="button" onclick={() => dialog?.close()}>Cancel</button>
 		{#if attaching}
-			<button class="primary" disabled={!chosen || merging} onclick={attach}
-				>Attach as its {as}</button
-			>
+			<button class="primary" disabled={!chosen || merging} onclick={attach}>
+				Attach as its {as}
+			</button>
 		{:else}
-			<button class="primary" disabled={!steps || merging} onclick={merge}
-				>{staying.length ? 'Merge anyway' : 'Merge'}</button
-			>
+			<button class="primary" disabled={!steps || merging} onclick={merge}>
+				{staying.length ? 'Merge anyway' : 'Merge'}
+			</button>
 		{/if}
 	</div>
 </dialog>

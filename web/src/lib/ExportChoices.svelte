@@ -192,17 +192,17 @@
 		>
 			{#each clash.suggestions.filter((s) => s.likeness !== 'similar') as found (found.id)}
 				{#if !clash.smart || clash.default.target_id === found.id}
-					<option value="merge:{found.id}"
-						>→ the existing {clash.kind} “{found.name}” ({papers(found.papers)})</option
-					>
+					<option value="merge:{found.id}">
+						→ the existing {clash.kind} “{found.name}” ({papers(found.papers)})
+					</option>
 				{/if}
 			{/each}
 			<option value="new">→ a new one, “{clash.new_name}”</option>
 			{#if clash.may_map}
 				{#each clash.suggestions.filter((s) => s.likeness === 'similar') as found (found.id)}
-					<option value="map:{found.id}"
-						>→ suggested: “{found.name}” ({papers(found.papers)})</option
-					>
+					<option value="map:{found.id}">
+						→ suggested: “{found.name}” ({papers(found.papers)})
+					</option>
 				{/each}
 				{#if others(clash).length}
 					<optgroup label="Another one">
@@ -229,14 +229,14 @@
 		</p>
 	{/each}
 	{#if choices.missing.length}
-		<label class="add"
-			>Add the missing zips <input
+		<label class="add">
+			Add the missing zips <input
 				type="file"
 				multiple
 				accept=".zip,application/zip"
 				onchange={(event) => addParts(event.currentTarget.files)}
-			/></label
-		>
+			/>
+		</label>
 		{#if sending !== null}<progress value={sending} max="1"></progress>{/if}
 	{/if}
 	{#each choices.refused as name (name)}
@@ -259,9 +259,9 @@
 						value={ownerValue(owner)}
 						onchange={(event) => (owners[owner.id] = event.currentTarget.value)}
 					>
-						<option value="collection"
-							>Into my library, in a collection “{owner.name.split('/').at(-1)}”</option
-						>
+						<option value="collection">
+							Into my library, in a collection “{owner.name.split('/').at(-1)}”
+						</option>
 						<option value="library">Into my library, without a collection</option>
 						{#if owner.can_create}<option value="create">Create the group here</option>{/if}
 						{#each groups as library (library.id)}
@@ -270,17 +270,18 @@
 					</select>
 					<small class="explained">{explained(owner)}</small>
 					{#if owner.suggestions?.length && !ownerValue(owner).startsWith('into:')}
-						<small class="suggested"
-							>Suggested:
+						<small class="suggested">
+							Suggested:
 							{#each owner.suggestions ?? [] as suggestion, i (suggestion.library_id)}
 								{i ? ', ' : ''}<button
 									type="button"
 									class="link"
 									onclick={() => (owners[owner.id] = `into:${suggestion.library_id}`)}
-									>into {suggestion.name}</button
 								>
-							{/each}</small
-						>
+									into {suggestion.name}
+								</button>
+							{/each}
+						</small>
 					{/if}
 				{/if}
 			</div>
@@ -290,13 +291,13 @@
 	{#if preview?.tags?.length || preview?.collections?.length}
 		<fieldset>
 			<legend>Tags and collections that exist there already</legend>
-			<label class="all"
-				><input
+			<label class="all">
+				<input
 					type="checkbox"
 					checked={allNew}
 					onchange={(event) => setAllNew(event.currentTarget.checked)}
-				/> Import all as new</label
-			>
+				/> Import all as new
+			</label>
 			{#each preview?.collections ?? [] as clash (clash.id)}{@render clashRow(clash)}{/each}
 			{#each preview?.tags ?? [] as clash (clash.id)}{@render clashRow(clash)}{/each}
 		</fieldset>

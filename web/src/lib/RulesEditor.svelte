@@ -130,14 +130,17 @@
 		<div class="chips">
 			{#each TAG_RULES as [rule, how] (rule)}
 				{#each rules[rule] ?? [] as id (id)}
-					<span class="chip" class:not={rule === 'tags_none'}
-						>{#if rule !== 'tags_all'}<span class="how">{rule === 'tags_any' ? 'or' : 'not'}</span
-							>{/if}{tagLabel(id)}<button
+					<span class="chip" class:not={rule === 'tags_none'}>
+						{#if rule !== 'tags_all'}<span class="how">
+								{rule === 'tags_any' ? 'or' : 'not'}
+							</span>{/if}{tagLabel(id)}<button
 							type="button"
 							aria-label="Remove {tagLabel(id)} ({how})"
-							onclick={() => removeTag(rule, id)}>×</button
-						></span
-					>
+							onclick={() => removeTag(rule, id)}
+						>
+							×
+						</button>
+					</span>
 				{/each}
 			{/each}
 			<select aria-label="How the next tag counts" bind:value={tagRule} class="how-select">
@@ -163,14 +166,15 @@
 		<span class="name">Authors</span>
 		<div class="chips">
 			{#each rules.authors ?? [] as id (id)}
-				<span class="chip"
-					>{authorName(id)}<button
+				<span class="chip">
+					{authorName(id)}<button
 						type="button"
 						aria-label="Remove {authorName(id)}"
 						onclick={() => (rules.authors = (rules.authors ?? []).filter((a) => a !== id))}
-						>×</button
-					></span
-				>
+					>
+						×
+					</button>
+				</span>
 			{/each}
 			<input
 				type="search"
@@ -184,9 +188,9 @@
 		{#if authorsFound.length}
 			<div class="chips found">
 				{#each authorsFound as author (author.id)}
-					<button type="button" class="pick" onclick={() => addAuthor(author)}
-						>{personName(author)} <span class="muted">{author.papers}</span></button
-					>
+					<button type="button" class="pick" onclick={() => addAuthor(author)}>
+						{personName(author)} <span class="muted">{author.papers}</span>
+					</button>
 				{/each}
 			</div>
 		{/if}
@@ -196,14 +200,15 @@
 		<span class="name">Journal</span>
 		<div class="chips">
 			{#each rules.journals ?? [] as name (name)}
-				<span class="chip"
-					>{name}<button
+				<span class="chip">
+					{name}<button
 						type="button"
 						aria-label="Remove {name}"
 						onclick={() => (rules.journals = (rules.journals ?? []).filter((j) => j !== name))}
-						>×</button
-					></span
-				>
+					>
+						×
+					</button>
+				</span>
 			{/each}
 			<input
 				type="search"
@@ -217,9 +222,9 @@
 		{#if journalsFound.length}
 			<div class="chips found">
 				{#each journalsFound as journal (journal.name)}
-					<button type="button" class="pick" onclick={() => addJournal(journal.name)}
-						>{journal.name} <span class="muted">{journal.papers}</span></button
-					>
+					<button type="button" class="pick" onclick={() => addJournal(journal.name)}>
+						{journal.name} <span class="muted">{journal.papers}</span>
+					</button>
 				{/each}
 			</div>
 		{/if}
@@ -229,13 +234,15 @@
 		<span class="name">Type</span>
 		<div class="chips">
 			{#each rules.types ?? [] as type (type)}
-				<span class="chip"
-					>{TYPE_NAMES[type] ?? type}<button
+				<span class="chip">
+					{TYPE_NAMES[type] ?? type}<button
 						type="button"
 						aria-label="Remove {TYPE_NAMES[type] ?? type}"
-						onclick={() => toggle('types', type)}>×</button
-					></span
-				>
+						onclick={() => toggle('types', type)}
+					>
+						×
+					</button>
+				</span>
 			{/each}
 			<select
 				aria-label="Add a type"
@@ -256,18 +263,14 @@
 	<div class="row">
 		<span class="name">Published</span>
 		<div class="dates">
-			<span class="date"
-				><label for="{uid}-from">from</label>
-				<DateInput
-					id="{uid}-from"
-					bind:value={rules.published_from}
-					max={rules.published_to}
-				/></span
-			>
-			<span class="date"
-				><label for="{uid}-to">to</label>
-				<DateInput id="{uid}-to" bind:value={rules.published_to} min={rules.published_from} /></span
-			>
+			<span class="date">
+				<label for="{uid}-from">from</label>
+				<DateInput id="{uid}-from" bind:value={rules.published_from} max={rules.published_to} />
+			</span>
+			<span class="date">
+				<label for="{uid}-to">to</label>
+				<DateInput id="{uid}-to" bind:value={rules.published_to} min={rules.published_from} />
+			</span>
 		</div>
 	</div>
 
@@ -280,8 +283,10 @@
 						type="button"
 						class="toggle"
 						aria-pressed={(rules.owners ?? []).includes(owner.id)}
-						onclick={() => toggle('owners', owner.id)}>{libraryName(owner.id)}</button
+						onclick={() => toggle('owners', owner.id)}
 					>
+						{libraryName(owner.id)}
+					</button>
 				{/each}
 				{#if !(rules.owners ?? []).length}<span class="muted small">all</span>{/if}
 			</div>
@@ -290,8 +295,8 @@
 
 	<div class="row">
 		<span class="name">Added</span>
-		<label class="days"
-			>in the last <input
+		<label class="days">
+			in the last <input
 				type="number"
 				inputmode="numeric"
 				min="1"
@@ -299,8 +304,8 @@
 				placeholder="any"
 				value={rules.added_days ?? ''}
 				oninput={(event) => (rules.added_days = number(event.currentTarget.value))}
-			/> days</label
-		>
+			/> days
+		</label>
 	</div>
 </fieldset>
 

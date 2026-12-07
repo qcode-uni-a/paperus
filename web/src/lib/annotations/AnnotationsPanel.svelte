@@ -165,10 +165,10 @@
 								style:--mark={a.color}
 								onclick={() => choose(a)}
 							>
-								<span class="meta"
-									><span class="kind">{KIND_NAMES[a.kind]}</span>, page {page(a)}{#if !a.mine},
-										{a.author}{/if}<span class="visually-hidden">, {colorName(a.color)}</span></span
-								>
+								<span class="meta">
+									<span class="kind">{KIND_NAMES[a.kind]}</span>, page {page(a)}{#if !a.mine},
+										{a.author}{/if}<span class="visually-hidden">, {colorName(a.color)}</span>
+								</span>
 								{#if a.text}<span class="quote">{a.text}</span>{/if}
 								{#if a.comment}<span class="comment">{a.comment}</span>{/if}
 								{#if a.tags.length}<span class="tags">{a.tags.join(', ')}</span>{/if}
@@ -180,13 +180,13 @@
 
 			<footer>
 				{#if store.canShare}
-					<label class="share" title="Everyone who may read this paper sees your annotations of it"
-						><input
+					<label class="share" title="Everyone who may read this paper sees your annotations of it">
+						<input
 							type="checkbox"
 							checked={store.shared}
 							onchange={(event) => store.share(event.currentTarget.checked)}
-						/> Show mine to the group</label
-					>
+						/> Show mine to the group
+					</label>
 				{/if}
 				{#if store.list.length}
 					<a
@@ -194,13 +194,14 @@
 						href={apiHref(`/api/files/${store.fileId}/annotated`)}
 						download
 						title="The PDF with these annotations written in, for any PDF reader"
-						>Download with annotations</a
 					>
+						Download with annotations
+					</a>
 				{/if}
 				{#if shown.length}
-					<button onclick={toNote}
-						>Add note from {shown.length === store.list.length ? 'all' : 'these'}</button
-					>
+					<button onclick={toNote}>
+						Add note from {shown.length === store.list.length ? 'all' : 'these'}
+					</button>
 				{/if}
 			</footer>
 		</section>

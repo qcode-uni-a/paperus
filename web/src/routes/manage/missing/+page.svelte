@@ -373,9 +373,9 @@
 			<span>
 				Looking for open-access copies: {batch.tried} of {batch.ids.length} tried, {batch.found} found.
 				{#if now - batch.movedAt > STALLED_MS}
-					<strong class="stalled"
-						>Nothing has been tried for a minute: is the worker running (Administration → Jobs)?</strong
-					>
+					<strong class="stalled">
+						Nothing has been tried for a minute: is the worker running (Administration → Jobs)?
+					</strong>
 				{/if}
 			</span>
 		</div>
@@ -408,23 +408,24 @@
 							onclick={() => getWithExtension([paper], section)}
 							disabled={fetching !== null}
 							title="The browser extension opens the paper at its publisher and saves its PDF, with your access"
-							>Get with the extension</button
 						>
+							Get with the extension
+						</button>
 					{/if}
 					{#if link}
 						<a class="button" href={link} target="_blank" rel="noopener">At the publisher</a>
 					{/if}
 					{#if writable(paper)}
-						<label class="button upload"
-							>Upload file<input
+						<label class="button upload">
+							Upload file<input
 								type="file"
 								aria-label="Upload a file for {plainTitle(paper.item.title)}"
 								onchange={(event) => upload(paper, section, event.currentTarget.files)}
-							/></label
-						>
-						<button class="quiet" onclick={() => wanted(paper, false)}
-							>{section === 'journal' ? 'The preprint is enough' : 'No file needed'}</button
-						>
+							/>
+						</label>
+						<button class="quiet" onclick={() => wanted(paper, false)}>
+							{section === 'journal' ? 'The preprint is enough' : 'No file needed'}
+						</button>
 					{/if}
 				{/if}
 			</div>
@@ -444,11 +445,11 @@
 	{#if papers}
 		<div class="missed" role="status">
 			<div class="row">
-				<strong
-					>No open-access copy found for {papers.length === 1
+				<strong>
+					No open-access copy found for {papers.length === 1
 						? 'one paper'
-						: `${papers.length} papers`}</strong
-				>
+						: `${papers.length} papers`}
+				</strong>
 				<button class="quiet" onclick={() => (missed[section] = undefined)}>Hide</button>
 			</div>
 			<ul>
@@ -519,18 +520,20 @@
 	/>
 {:else}
 	<p class="muted mine-hint">
-		Your own papers missing here: add your ORCID iD in <a href="{resolve('/settings')}?open=account"
-			>Settings → Account</a
-		>, and they can be found and added.
+		Your own papers missing here: add your ORCID iD in <a
+			href="{resolve('/settings')}?open=account"
+		>
+			Settings → Account
+		</a>, and they can be found and added.
 	</p>
 {/if}
 
 {#if snapshots}
 	<aside class="extension snapshots">
-		<strong
-			>{snapshots}
-			{snapshots === 1 ? 'paper has' : 'papers have'} both a PDF and a saved web page</strong
-		>
+		<strong>
+			{snapshots}
+			{snapshots === 1 ? 'paper has' : 'papers have'} both a PDF and a saved web page
+		</strong>
 		<p>
 			Zotero saves the publisher's page ("snapshot") with a paper; older imports brought these
 			along. Next to a PDF they add nothing but noise in search.
@@ -541,19 +544,19 @@
 
 {#if extension}
 	<aside class="extension connected">
-		<strong
-			>Browser extension connected{extensionVersion ? ` (version ${extensionVersion})` : ''}</strong
-		>
+		<strong>
+			Browser extension connected{extensionVersion ? ` (version ${extensionVersion})` : ''}
+		</strong>
 		<p>
 			It gets the PDFs from the publishers with your access: your campus network or your login. It
 			opens each paper at its publisher in a tab of its own, saves the PDF and closes the tab; keep
 			this page open meanwhile.
 		</p>
 		{#if allGettable.length}
-			<button class="primary" onclick={() => send(allGettable)} disabled={fetching !== null}
-				>Get all {allGettable.length.toLocaleString()}
-				{allGettable.length === 1 ? 'PDF' : 'PDFs'} with the extension</button
-			>
+			<button class="primary" onclick={() => send(allGettable)} disabled={fetching !== null}>
+				Get all {allGettable.length.toLocaleString()}
+				{allGettable.length === 1 ? 'PDF' : 'PDFs'} with the extension
+			</button>
 		{:else if lists.file && lists.journal}
 			<p class="muted">Nothing it could get: no paper here links its publisher.</p>
 		{/if}
@@ -574,8 +577,10 @@
 		<a
 			href="https://github.com/qcode-uni-a/paperus/tree/main/extension#readme"
 			target="_blank"
-			rel="noopener">How to install the extension</a
+			rel="noopener"
 		>
+			How to install the extension
+		</a>
 	</aside>
 {/if}
 
@@ -599,15 +604,17 @@
 			<h2>No file</h2>
 			{#if lists.file?.total}<span class="count">{lists.file.total}</span>{/if}
 			{#if untried('file') > 1}
-				<button onclick={() => tryAll('file')} disabled={!!batches.file}
-					>Download all open-access copies</button
-				>
+				<button onclick={() => tryAll('file')} disabled={!!batches.file}>
+					Download all open-access copies
+				</button>
 			{/if}
 			{#if extension && (lists.file?.papers.length ?? 0) > 1}
 				<button
 					onclick={() => getWithExtension(lists.file?.papers ?? [], 'file')}
-					disabled={fetching !== null}>Get all with the extension</button
+					disabled={fetching !== null}
 				>
+					Get all with the extension
+				</button>
 			{/if}
 		</div>
 		{@render progress(batches.file)}
@@ -620,15 +627,17 @@
 			<h2>Only the preprint</h2>
 			{#if lists.journal?.total}<span class="count">{lists.journal.total}</span>{/if}
 			{#if untried('journal') > 1}
-				<button onclick={() => tryAll('journal')} disabled={!!batches.journal}
-					>Download all open-access copies</button
-				>
+				<button onclick={() => tryAll('journal')} disabled={!!batches.journal}>
+					Download all open-access copies
+				</button>
 			{/if}
 			{#if extension && (lists.journal?.papers.length ?? 0) > 1}
 				<button
 					onclick={() => getWithExtension(lists.journal?.papers ?? [], 'journal')}
-					disabled={fetching !== null}>Get all with the extension</button
+					disabled={fetching !== null}
 				>
+					Get all with the extension
+				</button>
 			{/if}
 		</div>
 		<p class="muted">

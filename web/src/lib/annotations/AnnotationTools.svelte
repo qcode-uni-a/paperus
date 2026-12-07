@@ -176,8 +176,10 @@
 					onclick={() => {
 						store.inkWidth = width;
 						store.remember();
-					}}><span style:height="{width * 1.5}px" style:background={store.color}></span></button
+					}}
 				>
+					<span style:height="{width * 1.5}px" style:background={store.color}></span>
+				</button>
 			{/each}
 		</div>
 	{/if}
@@ -191,16 +193,20 @@
 			aria-pressed={store.tool === tool}
 			aria-label={label}
 			title={label}
-			onclick={() => choose(tool)}><Icon {path} size={18} /></button
+			onclick={() => choose(tool)}
 		>
+			<Icon {path} size={18} />
+		</button>
 	{/each}
 	<button
 		class="tool"
 		aria-label={store.undoLabel ?? 'Undo'}
 		title={undoTitle}
 		disabled={!store.history.length}
-		onclick={() => store.undo()}><Icon path={mdiUndo} size={18} /></button
+		onclick={() => store.undo()}
 	>
+		<Icon path={mdiUndo} size={18} />
+	</button>
 	<div class="color">
 		<button
 			class="current"
@@ -224,15 +230,19 @@
 						class:active={store.tool === tool}
 						aria-pressed={store.tool === tool}
 						aria-label={label}
-						onclick={() => choose(tool)}><Icon {path} size={22} /><span>{short}</span></button
+						onclick={() => choose(tool)}
 					>
+						<Icon {path} size={22} /><span>{short}</span>
+					</button>
 				{/each}
 				<button
 					class="fab-tool"
 					aria-label={store.undoLabel ?? 'Undo'}
 					disabled={!store.history.length}
-					onclick={() => store.undo()}><Icon path={mdiUndo} size={22} /><span>Undo</span></button
+					onclick={() => store.undo()}
 				>
+					<Icon path={mdiUndo} size={22} /><span>Undo</span>
+				</button>
 			</div>
 			{@render colors()}
 		</div>
@@ -243,8 +253,10 @@
 		style:--mark={store.color}
 		aria-label={fabOpen ? 'Close the tools' : 'Annotate'}
 		aria-expanded={fabOpen}
-		onclick={() => (fabOpen = !fabOpen)}><Icon path={fabOpen ? mdiCheck : icon} size={26} /></button
+		onclick={() => (fabOpen = !fabOpen)}
 	>
+		<Icon path={fabOpen ? mdiCheck : icon} size={26} />
+	</button>
 </div>
 
 <style>

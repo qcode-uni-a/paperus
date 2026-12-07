@@ -136,13 +136,13 @@
 		{#if !collection}
 			<fieldset class="kind">
 				<legend class="visually-hidden">Kind of collection</legend>
-				<label class="choice"
-					><input type="radio" bind:group={smart} value={false} /> Papers you add to it</label
-				>
-				<label class="choice"
-					><input type="radio" bind:group={smart} value={true} /> Smart: the papers that match rules,
-					by themselves</label
-				>
+				<label class="choice">
+					<input type="radio" bind:group={smart} value={false} /> Papers you add to it
+				</label>
+				<label class="choice">
+					<input type="radio" bind:group={smart} value={true} /> Smart: the papers that match rules, by
+					themselves
+				</label>
 			</fieldset>
 		{/if}
 		<label>Name <input bind:value={name} required maxlength="200" /></label>
@@ -176,16 +176,16 @@
 								library
 							)} yet:
 						</p>
-						<label class="choice"
-							><input type="radio" bind:group={addPapers} value={true} /> Share {missing === 1
+						<label class="choice">
+							<input type="radio" bind:group={addPapers} value={true} /> Share {missing === 1
 								? 'it'
-								: 'them'} too</label
-						>
-						<label class="choice"
-							><input type="radio" bind:group={addPapers} value={false} /> Leave {missing === 1
+								: 'them'} too
+						</label>
+						<label class="choice">
+							<input type="radio" bind:group={addPapers} value={false} /> Leave {missing === 1
 								? 'it'
-								: 'them'} out of the collection</label
-						>
+								: 'them'} out of the collection
+						</label>
 					{/if}
 				</div>
 			{/if}

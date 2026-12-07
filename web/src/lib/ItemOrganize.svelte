@@ -154,8 +154,10 @@
 					<button
 						onclick={async () =>
 							done(await removeTag({ path: { item_id: item.id, tag_id: tag.id } }))}
-						aria-label="Remove tag {tag.name}">×</button
+						aria-label="Remove tag {tag.name}"
 					>
+						×
+					</button>
 				{/if}
 			</span>
 		{/each}
@@ -196,8 +198,10 @@
 					<button
 						onclick={async () =>
 							done(await removeItem({ path: { collection_id: id, item_id: item.id } }))}
-						aria-label="Remove from {collectionPath(id)}">×</button
+						aria-label="Remove from {collectionPath(id)}"
 					>
+						×
+					</button>
 				{/if}
 			</span>
 		{/each}
@@ -250,8 +254,9 @@
 		<details class="keywords">
 			<summary
 				title="Came with the paper’s details (arXiv categories, a publisher’s subjects, the authors’ keywords), not from anyone here"
-				>Keywords ({keywords.length})</summary
 			>
+				Keywords ({keywords.length})
+			</summary>
 			<div class="line">
 				{#each keywords as tag (tag.id)}
 					{@const library = tagLibraryOf(tag.id)}
@@ -267,13 +272,17 @@
 										})
 									)}
 								title="Make it one of the paper’s tags"
-								aria-label="Make {tag.name} one of the paper’s tags">+</button
+								aria-label="Make {tag.name} one of the paper’s tags"
 							>
+								+
+							</button>
 							<button
 								onclick={async () =>
 									done(await removeTag({ path: { item_id: item.id, tag_id: tag.id } }))}
-								aria-label="Remove tag {tag.name}">×</button
+								aria-label="Remove tag {tag.name}"
 							>
+								×
+							</button>
 						{/if}
 					</span>
 				{/each}

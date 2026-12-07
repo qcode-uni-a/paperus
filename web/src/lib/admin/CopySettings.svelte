@@ -161,9 +161,9 @@
 				{#each paths as path (path)}
 					{@const slash = path.lastIndexOf('/')}
 					<li>
-						{#if slash >= 0}<span class="folder">{path.slice(0, slash + 1)}</span>{/if}<span
-							>{path.slice(slash + 1)}</span
-						>
+						{#if slash >= 0}<span class="folder">{path.slice(0, slash + 1)}</span>{/if}<span>
+							{path.slice(slash + 1)}
+						</span>
 					</li>
 				{/each}
 			</ul>
@@ -202,12 +202,12 @@
 				<span class="muted">{formatSize(info.free_bytes)} free there.</span>
 			{/if}
 			{#if config?.copy_enabled}
-				<span class="muted"
-					>Changes follow within minutes; checked whole tonight at {localTime(
+				<span class="muted">
+					Changes follow within minutes; checked whole tonight at {localTime(
 						config.night_hour ?? 2,
 						50
-					)}.</span
-				>
+					)}.
+				</span>
 			{/if}
 		</p>
 		<div class="buttons">

@@ -45,8 +45,9 @@
 					<div class="name">
 						<strong>{task.title}</strong>
 						{#if task.finished}
-							<button class="icon" onclick={() => dismissTask(task.id)} aria-label="Close">✕</button
-							>
+							<button class="icon" onclick={() => dismissTask(task.id)} aria-label="Close">
+								✕
+							</button>
 						{:else}
 							<span class="muted">{task.done} of {task.total}</span>
 						{/if}

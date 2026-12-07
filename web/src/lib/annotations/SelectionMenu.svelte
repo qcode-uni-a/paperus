@@ -151,24 +151,27 @@
 			title="Underline"
 			onpointerdown={(event) => event.preventDefault()}
 			onclick={() => make('underline', store.color)}
-			><Icon path={mdiFormatUnderline} size={18} /></button
 		>
+			<Icon path={mdiFormatUnderline} size={18} />
+		</button>
 		<button
 			class="tool"
 			aria-label="Strike through"
 			title="Strike through"
 			onpointerdown={(event) => event.preventDefault()}
 			onclick={() => make('strikeout', store.color)}
-			><Icon path={mdiFormatStrikethroughVariant} size={18} /></button
 		>
+			<Icon path={mdiFormatStrikethroughVariant} size={18} />
+		</button>
 		<button
 			class="tool"
 			aria-label="Comment"
 			title="Highlight and comment"
 			onpointerdown={(event) => event.preventDefault()}
 			onclick={() => make('highlight', store.color, true)}
-			><Icon path={mdiCommentPlusOutline} size={18} /></button
 		>
+			<Icon path={mdiCommentPlusOutline} size={18} />
+		</button>
 	</div>
 {/if}
 

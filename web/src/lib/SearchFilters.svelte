@@ -110,8 +110,10 @@
 						<button
 							class="chip small"
 							aria-pressed={filters.types.includes(type)}
-							onclick={() => toggleType(type)}>{name}</button
+							onclick={() => toggleType(type)}
 						>
+							{name}
+						</button>
 					{/each}
 				</div>
 				<p class="hint">{filters.types.length ? 'Only the chosen types.' : 'All types.'}</p>
@@ -124,8 +126,9 @@
 						class="chip small"
 						aria-pressed={filters.figures}
 						onclick={() => onchange({ ...filters, figures: !filters.figures })}
-						>Figures and tables only</button
 					>
+						Figures and tables only
+					</button>
 				</div>
 				<p class="hint">Found by their captions.</p>
 			</fieldset>
@@ -137,8 +140,9 @@
 						class="chip small"
 						aria-pressed={filters.archived}
 						onclick={() => onchange({ ...filters, archived: !filters.archived })}
-						>Include archived papers</button
 					>
+						Include archived papers
+					</button>
 				</div>
 			</fieldset>
 

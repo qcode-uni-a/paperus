@@ -21,8 +21,10 @@
 		onclick={() => {
 			formOpen = true;
 			dialog?.showModal();
-		}}>Add by DOI or details</button
+		}}
 	>
+		Add by DOI or details
+	</button>
 </MenuButton>
 
 <LibraryPicker bind:this={picker} {collection} {onadded} />

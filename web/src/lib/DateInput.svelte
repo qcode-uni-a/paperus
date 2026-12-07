@@ -95,9 +95,9 @@
 			{onblur}
 			aria-invalid={problem ? 'true' : undefined}
 			aria-describedby={problem ? `${id}-problem` : undefined}
-		/><button type="button" class="calendar" aria-label="Choose from a calendar" onclick={choose}
-			><Icon path={mdiCalendarMonthOutline} size={18} /></button
-		><input
+		/><button type="button" class="calendar" aria-label="Choose from a calendar" onclick={choose}>
+			<Icon path={mdiCalendarMonthOutline} size={18} />
+		</button><input
 			bind:this={picker}
 			type="date"
 			class="picker"

@@ -54,8 +54,8 @@
 		<h2 id="tag-dialog-title">{tag ? 'Edit tag' : 'New tag'}</h2>
 		<label>Name <input bind:value={name} required maxlength="100" /></label>
 		{#if writableLibraries().length > 1}
-			<label
-				>Owner
+			<label>
+				Owner
 				<select bind:value={library}>
 					{#each writableLibraries() as option (option.id)}
 						<option value={option.id}>{libraryName(option.id)}</option>

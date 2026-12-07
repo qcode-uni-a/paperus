@@ -286,19 +286,21 @@
 			{#each notices as notice (notice.id)}
 				{@const { text, href, reload } = told(notice)}
 				<li class:new={fresh.has(notice.id)} class:yours={yours(notice)}>
-					{#if yours(notice)}<span class="sparkles round" aria-hidden="true"
-							><i></i><i></i><i></i><i></i></span
-						>{/if}
-					<a {href} data-sveltekit-reload={reload || undefined} onclick={() => menu?.hidePopover()}
-						>{#if yours(notice)}<span class="star" aria-hidden="true"></span>{/if}{text}</a
-					>
+					{#if yours(notice)}<span class="sparkles round" aria-hidden="true">
+							<i></i><i></i><i></i><i></i>
+						</span>{/if}
+					<a {href} data-sveltekit-reload={reload || undefined} onclick={() => menu?.hidePopover()}>
+						{#if yours(notice)}<span class="star" aria-hidden="true"></span>{/if}{text}
+					</a>
 					<time datetime={notice.at}>{ago(notice.at)}</time>
 					<button
 						class="dismiss"
 						aria-label="Dismiss"
 						title="Dismiss"
-						onclick={() => dismiss(notice)}><Icon path={mdiClose} size={16} /></button
+						onclick={() => dismiss(notice)}
 					>
+						<Icon path={mdiClose} size={16} />
+					</button>
 				</li>
 			{/each}
 		</ul>

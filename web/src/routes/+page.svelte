@@ -306,9 +306,9 @@
 	{#if searched && titled?.items.length}
 		<section class="titled" aria-labelledby="in-titles">
 			<h2 id="in-titles">
-				In titles{#if titled.total > titled.items.length}<span class="muted"
-						>, {titled.items.length} of {titled.total}</span
-					>{/if}
+				In titles{#if titled.total > titled.items.length}<span class="muted">
+						, {titled.items.length} of {titled.total}
+					</span>{/if}
 			</h2>
 			<ul>
 				{#each titled.items as item (item.id)}
@@ -332,22 +332,23 @@
 				{#each groups as group (group.id)}
 					<li>
 						{#if group.kind === 'note'}
-							<a class="source" href={resolve('/notes/[id]', { id: group.id })}
-								><span class="badge">Note</span> {group.title || 'Untitled note'}</a
-							>
+							<a class="source" href={resolve('/notes/[id]', { id: group.id })}>
+								<span class="badge">Note</span>
+								{group.title || 'Untitled note'}
+							</a>
 						{:else}
-							<a class="source" href={resolve('/items/[id]', { id: group.id })}
-								><Title text={group.title} /></a
-							>
+							<a class="source" href={resolve('/items/[id]', { id: group.id })}>
+								<Title text={group.title} />
+							</a>
 							{#if group.byline}<p class="byline">{group.byline}</p>{/if}
 						{/if}
 						<ul class="passages">
 							{#each allOf[group.id] ?? group.passages as passage (passage.passage_id)}
 								<li>
 									{#if passage.kind === 'details'}
-										<a class="where" href={resolve('/items/[id]', { id: group.id })}
-											>Title, abstract</a
-										>
+										<a class="where" href={resolve('/items/[id]', { id: group.id })}>
+											Title, abstract
+										</a>
 									{:else if group.kind === 'paper'}
 										<a class="where" href={passageHref(group.id, passage)}>
 											{passage.page ? `Page ${passage.page}` : 'Open'}
@@ -402,8 +403,9 @@
 								class="more-passages"
 								disabled={loadingMore === group.id}
 								onclick={() => showMore(group.id)}
-								>{loadingMore === group.id ? 'Looking…' : 'More from this paper'}</button
 							>
+								{loadingMore === group.id ? 'Looking…' : 'More from this paper'}
+							</button>
 						{/if}
 					</li>
 				{/each}

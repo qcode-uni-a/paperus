@@ -96,8 +96,8 @@
 	{#if manual}
 		<div class="grid">
 			<label class="wide">Title <input bind:value={title} required /></label>
-			<label
-				>Type
+			<label>
+				Type
 				<select bind:value={type}>
 					{#each TYPES as [value, label] (value)}<option {value}>{label}</option>{/each}
 				</select>
@@ -108,17 +108,13 @@
 			</div>
 		</div>
 	{:else}
-		<label
-			>DOI or link <input
-				bind:value={doi}
-				placeholder="10.1038/… or https://doi.org/…"
-				required
-			/></label
-		>
+		<label>
+			DOI or link <input bind:value={doi} placeholder="10.1038/… or https://doi.org/…" required />
+		</label>
 	{/if}
 	{#if !fixedLibrary && writableLibraries().length > 1}
-		<label
-			>Owner
+		<label>
+			Owner
 			<select bind:value={library}>
 				{#each writableLibraries() as option (option.id)}
 					<option value={option.id}>{libraryName(option.id)}</option>

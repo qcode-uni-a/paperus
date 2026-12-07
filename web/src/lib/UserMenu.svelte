@@ -34,13 +34,13 @@
 			<span>{session.user?.is_admin ? 'Administrator' : 'Member'}</span>
 		</div>
 	</div>
-	<a role="menuitem" href={resolve('/settings')} onclick={() => menu?.hidePopover()}
-		><Icon path={mdiCogOutline} size={20} />Settings</a
-	>
+	<a role="menuitem" href={resolve('/settings')} onclick={() => menu?.hidePopover()}>
+		<Icon path={mdiCogOutline} size={20} />Settings
+	</a>
 	{#if session.user?.is_admin}
-		<a role="menuitem" href={resolve('/admin')} onclick={() => menu?.hidePopover()}
-			><Icon path={mdiShieldAccountOutline} size={20} />Administration</a
-		>
+		<a role="menuitem" href={resolve('/admin')} onclick={() => menu?.hidePopover()}>
+			<Icon path={mdiShieldAccountOutline} size={20} />Administration
+		</a>
 	{/if}
 	<button role="menuitem" onclick={signOut}><Icon path={mdiLogout} size={20} />Log out</button>
 </div>

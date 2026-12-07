@@ -96,35 +96,35 @@
 		<fieldset>
 			<legend>It may</legend>
 			{#each reads as scope (scope)}
-				<label
-					><input
+				<label>
+					<input
 						type="checkbox"
 						checked={chosen.includes(scope)}
 						onchange={() => toggle(scope)}
-					/>{LABELS[scope]}</label
-				>
+					/>{LABELS[scope]}
+				</label>
 			{/each}
 		</fieldset>
 		{#if writes.length}
 			<fieldset>
 				<legend>It asks to change things too</legend>
 				{#each writes as scope (scope)}
-					<label
-						><input
+					<label>
+						<input
 							type="checkbox"
 							checked={chosen.includes(scope)}
 							onchange={() => toggle(scope)}
-						/>{LABELS[scope]}</label
-					>
+						/>{LABELS[scope]}
+					</label>
 				{/each}
 				<p class="hint">Off unless you tick it; AI assistants ask before changing anything.</p>
 			</fieldset>
 		{/if}
 		<div class="actions">
 			<button onclick={() => answer(false)} disabled={busy}>Cancel</button>
-			<button class="primary" onclick={() => answer(true)} disabled={busy || !chosen.length}
-				>Allow</button
-			>
+			<button class="primary" onclick={() => answer(true)} disabled={busy || !chosen.length}>
+				Allow
+			</button>
 		</div>
 		<p class="hint">
 			Settings → Connected apps shows it, and disconnects it at any time. It never gets your

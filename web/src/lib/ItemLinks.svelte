@@ -170,8 +170,10 @@
 					<button
 						class="remove"
 						onclick={() => remove(link)}
-						aria-label="Remove the link to {shown(link)}">✕</button
+						aria-label="Remove the link to {shown(link)}"
 					>
+						✕
+					</button>
 				{/if}
 			</span>
 		{/each}
@@ -196,8 +198,9 @@
 	{#if adding}
 		<form class="add" onsubmit={add}>
 			<select bind:value={kind} aria-label="Kind">
-				{#each KINDS as option (option.kind)}<option value={option.kind}>{option.name}</option
-					>{/each}
+				{#each KINDS as option (option.kind)}<option value={option.kind}>
+						{option.name}
+					</option>{/each}
 			</select>
 			{#if !upload?.length}
 				<input
@@ -209,11 +212,11 @@
 				/>
 				<input bind:value={label} placeholder="Name (optional)" aria-label="Name" />
 			{/if}
-			<label class="file"
-				><input type="file" bind:files={upload} aria-label="Or a file" /><span
-					>{upload?.length ? upload[0].name : 'or a file…'}</span
-				></label
-			>
+			<label class="file">
+				<input type="file" bind:files={upload} aria-label="Or a file" /><span>
+					{upload?.length ? upload[0].name : 'or a file…'}
+				</span>
+			</label>
 			<button class="primary" disabled={busy}>{upload?.length ? 'Upload' : 'Add link'}</button>
 			<button type="button" onclick={() => ((adding = false), (upload = null))}>Cancel</button>
 		</form>

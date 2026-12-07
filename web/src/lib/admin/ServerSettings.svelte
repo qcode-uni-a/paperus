@@ -139,27 +139,27 @@
 	title="Published versions"
 	description="Preprints get their published version by themselves: paperus asks arXiv (the DOI the authors entered) and OpenAlex, new preprints within minutes of being added (in batches, with pauses), then again each month, and adds a version only if its title matches. It is then the one shown and cited; its PDF comes with the open-access copies below, or under Manage → Missing."
 >
-	<label class="check"
-		><input id="find-published" type="checkbox" bind:checked={findPublished} /> Look for them</label
-	>
+	<label class="check">
+		<input id="find-published" type="checkbox" bind:checked={findPublished} /> Look for them
+	</label>
 </SettingRow>
 <SettingRow
 	id="find-references"
 	title="Reference lists"
 	description="Each paper's reference list, shown on its page with links to the papers in the library (and which papers here cite it): from Crossref by a journal's DOI, else from arXiv's LaTeX source for preprints, else read from the PDF. A few dozen papers an hour, and each paper once its file is read. Only DOIs and arXiv IDs are sent; looking a single reference up on Crossref is left to the person."
 >
-	<label class="check"
-		><input id="find-references" type="checkbox" bind:checked={findReferences} /> Look for them</label
-	>
+	<label class="check">
+		<input id="find-references" type="checkbox" bind:checked={findReferences} /> Look for them
+	</label>
 </SettingRow>
 <SettingRow
 	id="find-errata"
 	title="Errata"
 	description="Corrections journals published to papers: found at Crossref by the papers' DOIs and added as a version of the paper (never the one shown or cited), and cited with the paper in BibTeX. Rarely: a few hundred papers a week, each again every half year while under three years old. Only the papers' DOIs and titles are sent."
 >
-	<label class="check"
-		><input id="find-errata" type="checkbox" bind:checked={findErrata} /> Look for them</label
-	>
+	<label class="check">
+		<input id="find-errata" type="checkbox" bind:checked={findErrata} /> Look for them
+	</label>
 </SettingRow>
 <SettingRow
 	id="openalex-key"
@@ -187,27 +187,27 @@
 	title="Times cited"
 	description="How often each paper is cited, as OpenAlex counts: shown on its page and a way to sort the library; its authors here are congratulated when it passes 10, 50, 100… citations. Each paper when new, then each week, 50 to a request; only the papers' DOIs are sent."
 >
-	<label class="check"
-		><input id="find-citations" type="checkbox" bind:checked={findCitations} /> Count them</label
-	>
+	<label class="check">
+		<input id="find-citations" type="checkbox" bind:checked={findCitations} /> Count them
+	</label>
 </SettingRow>
 <SettingRow
 	id="find-authors"
 	title="Authors"
 	description="Who the papers' authors are: OpenAlex gives each author's id, ORCID iD and affiliation on the paper, so people with the same name are told apart and their papers come together (Manage → Authors). About a thousand papers an hour, each once; only the papers' DOIs are sent."
 >
-	<label class="check"
-		><input id="find-authors" type="checkbox" bind:checked={findAuthors} /> Look them up</label
-	>
+	<label class="check">
+		<input id="find-authors" type="checkbox" bind:checked={findAuthors} /> Look them up
+	</label>
 </SettingRow>
 <SettingRow
 	id="open-access"
 	title="Open-access copies"
 	description="Papers added without a file (by hand, with the browser extension, by AI assistants or in an import) get an open-access copy by themselves, in the background: their arXiv version (found via OpenAlex), else one Unpaywall knows (needs the contact email). Their DOIs are sent there. Manage → Missing does the same on request."
 >
-	<label class="check"
-		><input id="open-access" type="checkbox" bind:checked={openAccess} /> Download them by themselves</label
-	>
+	<label class="check">
+		<input id="open-access" type="checkbox" bind:checked={openAccess} /> Download them by themselves
+	</label>
 </SettingRow>
 <SettingRow
 	title="Dates and times"
@@ -216,12 +216,12 @@
 	<fieldset class="choice">
 		<legend class="visually-hidden">Dates and times</legend>
 		{#each DATE_FORMATS as [format, name] (format)}
-			<label
-				><input type="radio" bind:group={dates} value={format} />
-				<span
-					>{name}<small>{formatDateTime(now, format)} · {formatLongDate(now, format)}</small></span
-				></label
-			>
+			<label>
+				<input type="radio" bind:group={dates} value={format} />
+				<span>
+					{name}<small>{formatDateTime(now, format)} · {formatLongDate(now, format)}</small>
+				</span>
+			</label>
 		{/each}
 	</fieldset>
 </SettingRow>

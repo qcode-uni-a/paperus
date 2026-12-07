@@ -255,8 +255,8 @@
 <div class="layout">
 	<div class="forms">
 		{#if writableLibraries().length > 1}
-			<label class="owner"
-				>New papers belong to
+			<label class="owner">
+				New papers belong to
 				<select bind:value={owner}>
 					{#each writableLibraries() as library (library.id)}
 						<option value={library.id}>{libraryName(library.id)}</option>
@@ -282,27 +282,27 @@
 					accept=".rdf,.bib,.bibtex,.ris,.json,.zip,.bbl,.tex,.gz,.tgz,.tar,application/zip,application/gzip"
 					onchange={(event) => (files = [...(event.currentTarget.files ?? [])])}
 				/>
-				<strong
-					>{files.length > 1
+				<strong>
+					{files.length > 1
 						? `${files.length} files`
 						: file
 							? file.name
-							: 'Choose or drop the export'}</strong
-				>
-				<span class="muted"
-					>{file
+							: 'Choose or drop the export'}
+				</strong>
+				<span class="muted">
+					{file
 						? `${(files.reduce((sum, f) => sum + f.size, 0) / 1024 / 1024).toFixed(1)} MB`
-						: 'Zotero RDF, BibTeX, RIS or CSL-JSON, alone or zipped with the files; a LaTeX source (.tar.gz, .bbl) for its references; or a paperus export (all its zips). A whole folder: “Choose a folder” below.'}</span
-				>
+						: 'Zotero RDF, BibTeX, RIS or CSL-JSON, alone or zipped with the files; a LaTeX source (.tar.gz, .bbl) for its references; or a paperus export (all its zips). A whole folder: “Choose a folder” below.'}
+				</span>
 			</label>
 			{#if dropProblem}<p class="error" role="alert">{dropProblem}</p>{/if}
 			{#if sending !== null}
 				<progress value={sending} max="1"></progress>
-				<span class="muted"
-					>Uploading… {Math.round(sending * 100)} %{folderSent
+				<span class="muted">
+					Uploading… {Math.round(sending * 100)} %{folderSent
 						? ` (${folderSent.files} of ${folderSent.of} files)`
-						: ''}</span
-				>
+						: ''}
+				</span>
 			{/if}
 			{#if error}<p class="error">{error}</p>{/if}
 			<div class="buttons">
