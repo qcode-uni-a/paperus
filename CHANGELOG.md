@@ -60,8 +60,8 @@
   PDF icon in the list, as its page already had.
 - **Groups say why a change of roles was refused**: e.g. making the only
   admin of a group a member ("the group needs another admin first");
-  the message vanished at once before, and the role picked stayed in the
-  list as if it had worked. Now the message stays and the role goes back.
+  the role went back, but the message vanished at once, so it was never
+  seen why.
 
 ## 0.1.5 (2026-11-14)
 
