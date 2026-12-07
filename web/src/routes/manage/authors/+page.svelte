@@ -139,16 +139,16 @@
 				<li>
 					<p>
 						<strong>{writtenName(entry.written)}</strong> on
-						<a href={resolve('/items/[id]', { id: entry.item.id })}
-							>{plainTitle(entry.item.title)}</a
-						>
+						<a href={resolve('/items/[id]', { id: entry.item.id })}>
+							{plainTitle(entry.item.title)}
+						</a>
 					</p>
 					<div class="row">
 						{#each entry.candidates as person (person.id)}
-							<button onclick={() => decide(entry, person)}
-								>{personName(person)}: {person.papers}
-								{person.papers === 1 ? 'paper' : 'papers'}</button
-							>
+							<button onclick={() => decide(entry, person)}>
+								{personName(person)}: {person.papers}
+								{person.papers === 1 ? 'paper' : 'papers'}
+							</button>
 							<a class="small" href={resolve('/authors/[id]', { id: person.id })}>see</a>
 						{/each}
 						<button class="quiet" onclick={() => decide(entry, null)}>Someone else</button>
@@ -175,10 +175,10 @@
 						<a href={resolve('/authors/[id]', { id: pair.one.id })}>{personName(pair.one)}</a>
 						<span class="muted">({pair.one.papers})</span> and
 						<a href={resolve('/authors/[id]', { id: pair.other.id })}>{personName(pair.other)}</a>
-						<span class="muted">({pair.other.papers})</span>{#if pair.shared}<span class="muted"
-								>{' '}· {pair.shared}
-								{pair.shared === 1 ? 'co-author' : 'co-authors'} in common</span
-							>{/if}
+						<span class="muted">({pair.other.papers})</span>{#if pair.shared}<span class="muted">
+								{' '}· {pair.shared}
+								{pair.shared === 1 ? 'co-author' : 'co-authors'} in common
+							</span>{/if}
 					</p>
 					<div class="row">
 						<button onclick={() => (comparing = [pair])}>Compare…</button>
@@ -208,18 +208,18 @@
 	<a class="me" href={resolve('/authors/[id]', { id: me.id })}>
 		<span class="you">You</span>
 		<strong>{personName(me)}</strong>
-		<span class="muted"
-			>{me.papers}
+		<span class="muted">
+			{me.papers}
 			{me.papers === 1 ? 'paper' : 'papers'} in your library{#if me.coauthors.length}, with {me
 					.coauthors.length}
-				{me.coauthors.length === 1 ? 'co-author' : 'co-authors'}{/if}</span
-		>
+				{me.coauthors.length === 1 ? 'co-author' : 'co-authors'}{/if}
+		</span>
 	</a>
 {:else if session.user && !session.user.orcid}
 	<p class="muted find-me">
-		Your own papers: add your ORCID iD in <a href="{resolve('/settings')}?open=account"
-			>Settings → Account</a
-		>, and you are listed first.
+		Your own papers: add your ORCID iD in <a href="{resolve('/settings')}?open=account">
+			Settings → Account
+		</a>, and you are listed first.
 	</p>
 {/if}
 
@@ -250,10 +250,10 @@
 		{#each rows as person (person.id)}
 			<li>
 				<a href={resolve('/authors/[id]', { id: person.id })}>{personName(person)}</a>
-				<span class="muted"
-					>{person.papers}
-					{person.papers === 1 ? 'paper' : 'papers'}{#if person.orcid}{' '}· ORCID{/if}</span
-				>
+				<span class="muted">
+					{person.papers}
+					{person.papers === 1 ? 'paper' : 'papers'}{#if person.orcid}{' '}· ORCID{/if}
+				</span>
 			</li>
 		{/each}
 	</ul>

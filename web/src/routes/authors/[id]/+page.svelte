@@ -160,9 +160,9 @@
 {#if missing}
 	<h1>Author not found</h1>
 	<p class="muted">
-		No paper of theirs is in your library (any more). <a href={resolve('/manage/authors')}
-			>All authors</a
-		>
+		No paper of theirs is in your library (any more). <a href={resolve('/manage/authors')}>
+			All authors
+		</a>
 	</p>
 {:else if author}
 	<header class="head">
@@ -174,12 +174,12 @@
 		<p class="meta">
 			{author.papers}
 			{author.papers === 1 ? 'paper' : 'papers'} in your library{#if author.orcid}
-				· <a href="https://orcid.org/{author.orcid}" target="_blank" rel="noopener"
-					>ORCID {author.orcid}</a
-				>{/if}{#if author.openalex_id}
-				· <a href="https://openalex.org/{author.openalex_id}" target="_blank" rel="noopener"
-					>OpenAlex</a
-				>{/if}
+				· <a href="https://orcid.org/{author.orcid}" target="_blank" rel="noopener">
+					ORCID {author.orcid}
+				</a>{/if}{#if author.openalex_id}
+				· <a href="https://openalex.org/{author.openalex_id}" target="_blank" rel="noopener">
+					OpenAlex
+				</a>{/if}
 		</p>
 		{#if author.spellings.length > 1}
 			<p class="muted">Written as {author.spellings.join('; ')}</p>
@@ -193,9 +193,9 @@
 				{#each author.affiliations as place, i (place.name)}
 					<li>
 						<span>{place.name}</span>
-						<span class="muted"
-							>{years(place.first_year, place.last_year)}{#if i === 0}{' '}· latest known{/if}</span
-						>
+						<span class="muted">
+							{years(place.first_year, place.last_year)}{#if i === 0}{' '}· latest known{/if}
+						</span>
 					</li>
 				{/each}
 			</ul>
@@ -207,9 +207,9 @@
 			<h2>Wrote with</h2>
 			<p class="chips">
 				{#each author.coauthors as other (other.id)}
-					<a class="chip" href={resolve('/authors/[id]', { id: other.id })}
-						>{personName(other)} <span class="muted">{other.papers}</span></a
-					>
+					<a class="chip" href={resolve('/authors/[id]', { id: other.id })}>
+						{personName(other)} <span class="muted">{other.papers}</span>
+					</a>
 				{/each}
 			</p>
 		</section>
@@ -247,13 +247,16 @@
 					onclick={() =>
 						author &&
 						collectionDialog?.open(undefined, true, { authors: [author.id] }, personName(author))}
-					>Smart collection</button
 				>
+					Smart collection
+				</button>
 				{#if author.orcid || author.openalex_id}
 					<button
 						title="Their papers OpenAlex knows, to add those not in your library"
-						onclick={() => worksDialog?.open()}>Add their papers…</button
+						onclick={() => worksDialog?.open()}
 					>
+						Add their papers…
+					</button>
 				{/if}
 			</div>
 		</div>
@@ -272,9 +275,9 @@
 					<ul class="found">
 						{#each found as other (other.id)}
 							<li>
-								<button class="link" onclick={() => merge(other)}
-									>{personName(other)}{#if other.orcid}{' '}(ORCID){/if}</button
-								>
+								<button class="link" onclick={() => merge(other)}>
+									{personName(other)}{#if other.orcid}{' '}(ORCID){/if}
+								</button>
 								<span class="muted">{other.papers} {other.papers === 1 ? 'paper' : 'papers'}</span>
 							</li>
 						{/each}
@@ -292,10 +295,10 @@
 					are kept apart from then on.
 				</p>
 				<div class="row">
-					<button class="primary" disabled={!chosen.length || working} onclick={split}
-						>Move {chosen.length}
-						{chosen.length === 1 ? 'paper' : 'papers'} to another {personName(author)}</button
-					>
+					<button class="primary" disabled={!chosen.length || working} onclick={split}>
+						Move {chosen.length}
+						{chosen.length === 1 ? 'paper' : 'papers'} to another {personName(author)}
+					</button>
 					<button class="quiet" onclick={() => ((splitting = false), (chosen = []))}>Cancel</button>
 				</div>
 			</div>
@@ -305,9 +308,9 @@
 				<ItemRow {item}>
 					{#snippet actions()}
 						{#if splitting && mayChoose(item)}
-							<label class="choose"
-								><input type="checkbox" bind:group={chosen} value={item.id} /> By someone else</label
-							>
+							<label class="choose">
+								<input type="checkbox" bind:group={chosen} value={item.id} /> By someone else
+							</label>
 						{/if}
 					{/snippet}
 				</ItemRow>
@@ -324,20 +327,20 @@
 			<ul>
 				{#each author.changes as change (change.id)}
 					<li class:undone={change.undone}>
-						<span
-							>{DONE[change.kind]}
-							{#if change.other_id}<a href={resolve('/authors/[id]', { id: change.other_id })}
-									>{change.other_name}</a
-								>{:else}{change.other_name ??
+						<span>
+							{DONE[change.kind]}
+							{#if change.other_id}<a href={resolve('/authors/[id]', { id: change.other_id })}>
+									{change.other_name}
+								</a>{:else}{change.other_name ??
 									'another person'}{/if}{#if change.papers}{' '}({change.papers}
 								{change.papers === 1 ? 'paper' : 'papers'}){/if}{#if change.renamed_from}, before
-								named {change.renamed_from}{/if}</span
-						>
-						<span class="muted"
-							>{change.by_you ? 'by you' : 'by someone else'}, {ago(
+								named {change.renamed_from}{/if}
+						</span>
+						<span class="muted">
+							{change.by_you ? 'by you' : 'by someone else'}, {ago(
 								change.at
-							)}{#if change.undone}{' '}· undone{/if}</span
-						>
+							)}{#if change.undone}{' '}· undone{/if}
+						</span>
 						{#if change.may_undo}
 							<button class="link" onclick={() => undo(change)}>Undo</button>
 						{/if}

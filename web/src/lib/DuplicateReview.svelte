@@ -349,14 +349,15 @@
 				title="{title}. Click to {chip.fate === 'goes' ? 'keep it' : 'let it go'}."
 				onclick={chip.toggle}
 				disabled={busy}
-				><b aria-hidden="true">{fate.mark}</b>
-				{chip.text}<span class="visually-hidden">({title})</span></button
 			>
+				<b aria-hidden="true">{fate.mark}</b>
+				{chip.text}<span class="visually-hidden">({title})</span>
+			</button>
 		{:else}
-			<span class="chip {chip.fate}" title={title || undefined}
-				>{#if fate.mark}<b aria-hidden="true">{fate.mark}</b>
-				{/if}{chip.text}{#if title}<span class="visually-hidden">({title})</span>{/if}</span
-			>
+			<span class="chip {chip.fate}" title={title || undefined}>
+				{#if fate.mark}<b aria-hidden="true">{fate.mark}</b>
+				{/if}{chip.text}{#if title}<span class="visually-hidden">({title})</span>{/if}
+			</span>
 		{/if}
 	{/each}
 {/snippet}
@@ -389,9 +390,9 @@
 				<div class="no-file">{(item.files ?? []).length ? 'No PDF' : 'No file'}</div>
 			{/if}
 		</div>
-		<a class="title" href={resolve('/items/[id]', { id: item.id })} target="_blank" rel="noopener"
-			><Title text={item.title} /></a
-		>
+		<a class="title" href={resolve('/items/[id]', { id: item.id })} target="_blank" rel="noopener">
+			<Title text={item.title} />
+		</a>
 	</article>
 {/snippet}
 
@@ -406,9 +407,9 @@
 			<div>
 				<h2 id="review-title">Duplicate {index + 1} of {queue.length}</h2>
 				<div class="reasons">
-					{#each pair.reasons as reason (reason)}<span class="badge"
-							>{REASONS[reason] ?? reason}</span
-						>{/each}
+					{#each pair.reasons as reason (reason)}<span class="badge">
+							{REASONS[reason] ?? reason}
+						</span>{/each}
 				</div>
 			</div>
 			<button class="icon" aria-label="Close" onclick={finish}><Icon path={mdiClose} /></button>

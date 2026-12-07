@@ -331,8 +331,10 @@
 			class="restore"
 			aria-label="Restore original {name}"
 			title={shown ? `From the paper's details: ${shown}` : 'The details have none'}
-			onclick={() => restore(field)}>Restore original</button
+			onclick={() => restore(field)}
 		>
+			Restore original
+		</button>
 	{/if}
 {/snippet}
 
@@ -378,31 +380,38 @@
 									class="icon"
 									aria-label="Move author {i + 1} up"
 									disabled={i === 0}
-									onclick={() => move(i, -1)}>↑</button
+									onclick={() => move(i, -1)}
 								>
+									↑
+								</button>
 								<button
 									type="button"
 									class="icon"
 									aria-label="Move author {i + 1} down"
 									disabled={i === rows.length - 1}
-									onclick={() => move(i, 1)}>↓</button
+									onclick={() => move(i, 1)}
 								>
+									↓
+								</button>
 								<button
 									type="button"
 									class="icon"
 									aria-label="Remove author {i + 1}"
-									onclick={() => remove(i)}>×</button
+									onclick={() => remove(i)}
 								>
+									×
+								</button>
 							</div>
 							{#if typing === row.key && found.length}
 								<div class="suggestions" role="group" aria-label="Authors in the library">
 									{#each found as author (author.id)}
-										<button type="button" onclick={() => pick(row, author)}
-											>{personName(author)}
-											<span class="muted"
-												>{author.papers} {author.papers === 1 ? 'paper' : 'papers'}</span
-											></button
-										>
+										<button type="button" onclick={() => pick(row, author)}>
+											{personName(author)}
+											<span class="muted">
+												{author.papers}
+												{author.papers === 1 ? 'paper' : 'papers'}
+											</span>
+										</button>
 									{/each}
 								</div>
 							{/if}

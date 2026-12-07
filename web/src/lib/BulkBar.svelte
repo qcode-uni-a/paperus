@@ -245,12 +245,14 @@
 				class="close"
 				onclick={() => selection.clear()}
 				aria-label="Clear the selection"
-				title="Clear (Esc)">×</button
+				title="Clear (Esc)"
 			>
+				×
+			</button>
 			<strong>{count.toLocaleString()} selected</strong>
-			{#if count < total}<button class="link" onclick={() => selection.everyMatching()}
-					>Select all {total.toLocaleString()}</button
-				>{/if}
+			{#if count < total}<button class="link" onclick={() => selection.everyMatching()}>
+					Select all {total.toLocaleString()}
+				</button>{/if}
 		</div>
 		<div class="actions">
 			<button popovertarget="{id}-tag" disabled={!count || busy}>Tag</button>
@@ -264,13 +266,15 @@
 					allStarred
 						? run({ kind: 'unstar' }, (n) => `Took the star off ${papers(n)}.`)
 						: run({ kind: 'star' }, (n) => `Starred ${papers(n)}.`)}
-				>{allStarred ? 'Unstar' : 'Star'}</button
 			>
+				{allStarred ? 'Unstar' : 'Star'}
+			</button>
 			<button
 				disabled={!count || busy}
 				onclick={() => run({ kind: 'archive' }, (n) => `${papers(n)} in the archive.`, true)}
-				>Archive</button
 			>
+				Archive
+			</button>
 			<button popovertarget="{id}-export" disabled={!count || busy}>Export</button>
 			<button class="danger" disabled={!count || busy} onclick={trash}>Trash</button>
 		</div>
@@ -312,8 +316,10 @@
 						onclick={() => {
 							hide('tag');
 							run({ kind: 'untag', tag_id: tag.id }, (n) => `Took “${tag.name}” off ${papers(n)}.`);
-						}}>{tag.name} <span aria-hidden="true">×</span></button
+						}}
 					>
+						{tag.name} <span aria-hidden="true">×</span>
+					</button>
 				{/each}
 			</div>
 		{/if}
@@ -329,8 +335,10 @@
 						(n) => `${papers(n)} taken out of “${collection.name}”.`,
 						true
 					);
-				}}>Take out of “{collection.name}”</button
+				}}
 			>
+				Take out of “{collection.name}”
+			</button>
 			<hr />
 		{/if}
 		<p class="heading">Add to</p>
@@ -351,8 +359,10 @@
 						{ kind: 'collect', collection_id: target.id },
 						(n) => `${papers(n)} added to “${target.name}”.`
 					);
-				}}>{target.name}</button
+				}}
 			>
+				{target.name}
+			</button>
 		{:else}
 			<p class="muted empty">No collections yet.</p>
 		{/each}
@@ -365,8 +375,10 @@
 				onclick={() => {
 					hide('owner');
 					giveTo(owner.id);
-				}}>{libraryName(owner.id)}</button
+				}}
 			>
+				{libraryName(owner.id)}
+			</button>
 		{/each}
 	</div>
 
@@ -376,20 +388,26 @@
 				onclick={() => {
 					hide('export');
 					downloadCitations({ items: pickedIds }, 'bibtex');
-				}}>Download BibTeX</button
+				}}
 			>
+				Download BibTeX
+			</button>
 			<button
 				onclick={() => {
 					hide('export');
 					void copy();
-				}}>Copy BibTeX</button
+				}}
 			>
+				Copy BibTeX
+			</button>
 			<button
 				onclick={() => {
 					hide('export');
 					downloadCitations({ items: pickedIds }, 'csl-json');
-				}}>Download CSL-JSON</button
+				}}
 			>
+				Download CSL-JSON
+			</button>
 		{:else}
 			<p class="muted empty">
 				At most {MOST_TO_EXPORT} papers at once; a whole collection exports from its page, the library

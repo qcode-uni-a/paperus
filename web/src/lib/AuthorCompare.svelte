@@ -228,9 +228,9 @@
 </script>
 
 {#snippet chip(text: string, match: Match)}
-	<span class="chip {match ?? ''}" title={match ? MATCH[match] : undefined}
-		>{text}{#if match}<span class="visually-hidden"> ({MATCH[match]})</span>{/if}</span
-	>
+	<span class="chip {match ?? ''}" title={match ? MATCH[match] : undefined}>
+		{text}{#if match}<span class="visually-hidden"> ({MATCH[match]})</span>{/if}
+	</span>
 {/snippet}
 
 {#snippet person(
@@ -240,9 +240,9 @@
 )}
 	<article class="person">
 		<h3>
-			<a href={resolve('/authors/[id]', { id: row.id })} target="_blank" rel="noopener"
-				>{personName(row)}</a
-			>
+			<a href={resolve('/authors/[id]', { id: row.id })} target="_blank" rel="noopener">
+				{personName(row)}
+			</a>
 		</h3>
 		<p class="ids muted">
 			{row.papers}
@@ -260,14 +260,14 @@
 				<p class="chips">
 					<span class="label">Where</span>
 					{#each author.affiliations.slice(0, PLACES) as where (where.name)}
-						<span class="place"
-							>{#each where.name.split(/\s*;\s*/).filter(Boolean) as part (part)}{@render chip(
+						<span class="place">
+							{#each where.name.split(/\s*;\s*/).filter(Boolean) as part (part)}{@render chip(
 									part,
 									place(part, other)
-								)}{/each}{#if where.first_year}<span class="muted"
-									>{years(where.first_year, where.last_year)}</span
-								>{/if}</span
-						>
+								)}{/each}{#if where.first_year}<span class="muted">
+									{years(where.first_year, where.last_year)}
+								</span>{/if}
+						</span>
 					{/each}
 				</p>
 			{/if}
@@ -282,9 +282,9 @@
 			<ul class="papers">
 				{#each found.papers as item (item.id)}
 					<li>
-						<a href={resolve('/items/[id]', { id: item.id })} target="_blank" rel="noopener"
-							><Title text={item.title} /></a
-						>{#if item.year}{' '}<span class="muted">({item.year})</span>{/if}
+						<a href={resolve('/items/[id]', { id: item.id })} target="_blank" rel="noopener">
+							<Title text={item.title} />
+						</a>{#if item.year}{' '}<span class="muted">({item.year})</span>{/if}
 					</li>
 				{/each}
 				{#if row.papers > found.papers.length}
@@ -306,8 +306,8 @@
 			<div>
 				<h2 id="compare-title">
 					The same person?{#if queue.length > 1}<span class="count">
-							{index + 1} of {queue.length}</span
-						>{/if}
+							{index + 1} of {queue.length}
+						</span>{/if}
 				</h2>
 				{#if common && (common.places || common.same || common.similar)}
 					<p class="muted">
@@ -325,9 +325,9 @@
 					<p class="muted">No co-authors or places in common.</p>
 				{/if}
 			</div>
-			<button class="icon" aria-label="Close" onclick={() => dialog?.close()}
-				><Icon path={mdiClose} /></button
-			>
+			<button class="icon" aria-label="Close" onclick={() => dialog?.close()}>
+				<Icon path={mdiClose} />
+			</button>
 		</header>
 
 		<div class="sides">

@@ -112,13 +112,13 @@
 	<header>
 		<span class="dot" aria-hidden="true"></span>
 		<strong>{KIND_NAMES[annotation.kind]}</strong>
-		<span class="muted"
-			>page {annotation.page_label ?? annotation.page_index + 1}{#if !annotation.mine}, by {annotation.author}{/if}{#if annotation.imported},
-				from the PDF{/if}</span
-		>
-		<button class="icon" aria-label="Close" onclick={close}
-			><Icon path={mdiClose} size={18} /></button
-		>
+		<span class="muted">
+			page {annotation.page_label ?? annotation.page_index + 1}{#if !annotation.mine}, by {annotation.author}{/if}{#if annotation.imported},
+				from the PDF{/if}
+		</span>
+		<button class="icon" aria-label="Close" onclick={close}>
+			<Icon path={mdiClose} size={18} />
+		</button>
 	</header>
 
 	{#if marksText && annotation.text}
@@ -127,16 +127,16 @@
 
 	{#if annotation.mine}
 		{#if annotation.kind === 'text'}
-			<label class="field"
-				>Text <textarea
+			<label class="field">
+				Text <textarea
 					bind:this={wordsField}
 					bind:value={words}
 					rows="3"
 					onblur={save}
-					placeholder="Words on the page"></textarea></label
-			>
-			<label class="inline"
-				>Size <select
+					placeholder="Words on the page"></textarea>
+			</label>
+			<label class="inline">
+				Size <select
 					value={annotation.position.font_size ?? 12}
 					onchange={(event) =>
 						store.change(annotation.id, {
@@ -147,17 +147,17 @@
 						})}
 				>
 					{#each FONT_SIZES as size (size)}<option value={size}>{size} pt</option>{/each}
-				</select></label
-			>
+				</select>
+			</label>
 		{/if}
-		<label class="field"
-			>Comment <textarea
+		<label class="field">
+			Comment <textarea
 				bind:this={commentField}
 				bind:value={comment}
 				rows="3"
 				onblur={save}
-				placeholder="Your thoughts"></textarea></label
-		>
+				placeholder="Your thoughts"></textarea>
+		</label>
 		<div class="colors" role="radiogroup" aria-label="Colour">
 			{#each COLORS as color (color.value)}
 				<button
@@ -174,14 +174,15 @@
 		</div>
 		<div class="tags">
 			{#each annotation.tags as name (name)}
-				<span class="tag"
-					>{name}<button
+				<span class="tag">
+					{name}<button
 						aria-label="Remove tag {name}"
 						onclick={() =>
 							store.change(annotation.id, { tags: annotation.tags.filter((t) => t !== name) })}
-						>×</button
-					></span
-				>
+					>
+						×
+					</button>
+				</span>
 			{/each}
 			<input
 				bind:value={tag}
@@ -197,9 +198,9 @@
 			/>
 		</div>
 		<footer>
-			<button class="delete" title="Delete (Del)" onclick={() => store.remove(annotation.id)}
-				><Icon path={mdiDeleteOutline} size={18} />Delete</button
-			>
+			<button class="delete" title="Delete (Del)" onclick={() => store.remove(annotation.id)}>
+				<Icon path={mdiDeleteOutline} size={18} />Delete
+			</button>
 		</footer>
 	{:else}
 		{#if annotation.kind === 'text' && annotation.text}<p class="words">{annotation.text}</p>{/if}

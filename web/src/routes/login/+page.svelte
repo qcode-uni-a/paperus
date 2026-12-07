@@ -95,9 +95,9 @@
 				<input type="password" bind:value={password} autocomplete="current-password" required />
 			</label>
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
-			<button class={methods?.oidc_label ? '' : 'primary'} disabled={busy}
-				>{busy ? 'Logging in…' : 'Log in'}</button
-			>
+			<button class={methods?.oidc_label ? '' : 'primary'} disabled={busy}>
+				{busy ? 'Logging in…' : 'Log in'}
+			</button>
 		</form>
 	{:else}
 		<button class="admin-login" onclick={() => (showPassword = true)}>

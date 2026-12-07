@@ -37,11 +37,11 @@
 			<li>
 				<div>
 					<strong>{app.name}</strong>
-					<small
-						>{rights(app)}. Connected {ago(app.created_at)}{app.last_used_at
+					<small>
+						{rights(app)}. Connected {ago(app.created_at)}{app.last_used_at
 							? `, used ${ago(app.last_used_at)}`
-							: ''}.</small
-					>
+							: ''}.
+					</small>
 				</div>
 				<button class="link danger" onclick={() => disconnect(app)}>Disconnect</button>
 			</li>

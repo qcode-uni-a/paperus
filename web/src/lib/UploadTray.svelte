@@ -55,8 +55,10 @@
 				<button
 					class="icon"
 					onclick={() => (collapsed = !collapsed)}
-					aria-label={collapsed ? 'Show uploads' : 'Hide uploads'}>{collapsed ? '▴' : '▾'}</button
+					aria-label={collapsed ? 'Show uploads' : 'Hide uploads'}
 				>
+					{collapsed ? '▴' : '▾'}
+				</button>
 				{#if !active}
 					<button class="icon" onclick={clearFinished} aria-label="Close">✕</button>
 				{/if}
@@ -80,9 +82,9 @@
 						{#if upload.status === 'failed'}
 							<div class="failed">
 								<span class="error">{upload.error}</span>
-								<button class="icon" onclick={() => remove(upload.id)} aria-label="Dismiss"
-									>✕</button
-								>
+								<button class="icon" onclick={() => remove(upload.id)} aria-label="Dismiss">
+									✕
+								</button>
 							</div>
 						{:else}
 							<div class="bar" class:done={upload.status === 'done'}>

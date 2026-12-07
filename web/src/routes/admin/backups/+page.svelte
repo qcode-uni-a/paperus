@@ -90,9 +90,9 @@
 
 <section class="card">
 	<h2>Back up now</h2>
-	<label class="check"
-		><input type="checkbox" bind:checked={withFiles} /> With files (PDFs and other uploads)</label
-	>
+	<label class="check">
+		<input type="checkbox" bind:checked={withFiles} /> With files (PDFs and other uploads)
+	</label>
 	<div><button class="primary" onclick={backUpNow} disabled={waiting}>Back up now</button></div>
 </section>
 
@@ -100,36 +100,37 @@
 	<section class="card">
 		<h2>Schedule</h2>
 		<div class="grid">
-			<label
-				>How often
+			<label>
+				How often
 				<select bind:value={config.schedule}>
 					<option value="off">Off</option>
 					<option value="daily">Every day</option>
 					<option value="weekly">Every Monday</option>
 				</select>
 			</label>
-			<label
-				>At
+			<label>
+				At
 				<select bind:value={config.hour} disabled={config.schedule === 'off'}>
 					{#each HOURS as hour (hour)}<option value={hour}>{localTime(hour)}</option>{/each}
 				</select>
 			</label>
-			<label
-				>Keep
+			<label>
+				Keep
 				<select bind:value={config.keep}>
-					{#each [3, 7, 14, 30, 60] as keep (keep)}<option value={keep}>the newest {keep}</option
-						>{/each}
+					{#each [3, 7, 14, 30, 60] as keep (keep)}<option value={keep}>
+							the newest {keep}
+						</option>{/each}
 				</select>
 			</label>
 		</div>
-		<label class="check"
-			><input
+		<label class="check">
+			<input
 				type="checkbox"
 				bind:checked={config.with_files}
 				disabled={config.schedule === 'off'}
 			/>
-			With files</label
-		>
+			With files
+		</label>
 		<div><button onclick={saveConfig}>Save schedule</button></div>
 	</section>
 {/if}
@@ -162,11 +163,11 @@
 								<strong>{formatDateTime(backup.created_at)}</strong>
 								<small>{ago(backup.created_at)}</small>
 							</td>
-							<td class="wide"
-								>{backup.items} papers{backup.with_files
+							<td class="wide">
+								{backup.items} papers{backup.with_files
 									? `, ${backup.files} files`
-									: ', database only'}</td
-							>
+									: ', database only'}
+							</td>
 							<td class="number">{size(backup.size)}</td>
 							<td class="wide muted">{backup.paperus_version}</td>
 							<td class="actions">

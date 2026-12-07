@@ -50,12 +50,12 @@
 			{#each groups as group (group.library_id)}
 				{@const library = libraryById(group.library_id)}
 				<li>
-					<a href="{resolve('/manage/groups')}?group={library?.group_id}"
-						>{libraryName(group.library_id)}</a
-					>
-					<span class="muted"
-						>published versions {onOff(group.published)}, free PDFs {onOff(group.open_access)}</span
-					>
+					<a href="{resolve('/manage/groups')}?group={library?.group_id}">
+						{libraryName(group.library_id)}
+					</a>
+					<span class="muted">
+						published versions {onOff(group.published)}, free PDFs {onOff(group.open_access)}
+					</span>
 				</li>
 			{/each}
 		</ul>

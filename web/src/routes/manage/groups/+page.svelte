@@ -257,9 +257,9 @@
 					<li>
 						<Avatar name={shownName(member)} url={member.avatar_url} size={30} tone="desk" />
 						<span class="who">
-							<strong>{shownName(member)}</strong>{#if member.display_name}<span class="muted"
-									>{member.username}</span
-								>{/if}
+							<strong>{shownName(member)}</strong>{#if member.display_name}<span class="muted">
+									{member.username}
+								</span>{/if}
 							{#if member.inherited_from}
 								<small>{roleLabel(member.role)} through {member.inherited_from}</small>
 							{/if}
@@ -348,9 +348,10 @@
 								aria-selected="false"
 								class="pick"
 								onclick={() => pick(person)}
-								>{shownName(person)}{#if person.display_name}
-									<span class="muted">{person.username}</span>{/if}</button
 							>
+								{shownName(person)}{#if person.display_name}
+									<span class="muted">{person.username}</span>{/if}
+							</button>
 						{/each}
 					</div>
 				{/if}

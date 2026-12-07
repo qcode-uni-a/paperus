@@ -363,16 +363,20 @@
 				<a
 					href="https://github.com/qcode-uni-a/paperus/blob/main/docs/operations.md#on-an-nvidia-gpu"
 					target="_blank"
-					rel="noopener">On an NVIDIA GPU</a
-				>).
+					rel="noopener"
+				>
+					On an NVIDIA GPU
+				</a>).
 			{:else if admin.ml.service.device !== 'cuda'}
 				The ML service can also run on another machine, such as a workstation with an NVIDIA GPU
 				(see
 				<a
 					href="https://github.com/qcode-uni-a/paperus/blob/main/docs/operations.md#on-another-machine"
 					target="_blank"
-					rel="noopener">On another machine</a
-				>).
+					rel="noopener"
+				>
+					On another machine
+				</a>).
 			{/if}
 		</p>
 	{/if}
@@ -422,24 +426,22 @@
 								: model.download_mb
 									? `${model.download_mb} MB`
 									: '–'}
-							<small
-								>{model.dimensions}-dim.{model.cached_bytes == null
-									? ', not downloaded'
-									: ''}</small
-							>
+							<small>
+								{model.dimensions}-dim.{model.cached_bytes == null ? ', not downloaded' : ''}
+							</small>
 						</td>
 						<td class="num" data-label="Speed here">
 							{#if speed}
 								{speed.passages_per_second}/s
 								{#if estimate(model.name)}<small>library: {estimate(model.name)}</small>{/if}
 							{:else}
-								<button class="link" onclick={() => measure(model)} disabled={measuring !== null}
-									>{measuring === model.name
+								<button class="link" onclick={() => measure(model)} disabled={measuring !== null}>
+									{measuring === model.name
 										? admin.ml?.service?.loading?.includes(model.name) || model.cached_bytes == null
 											? 'Loading…'
 											: 'Measuring…'
-										: 'Measure'}</button
-								>
+										: 'Measure'}
+								</button>
 							{/if}
 						</td>
 						<td class="num" data-label="Memory here">
@@ -447,24 +449,25 @@
 						</td>
 						<td class="actions">
 							{#if !inUse}
-								<button class="small" onclick={() => use(model)} disabled={saving || !config}
-									>Use</button
-								>
+								<button class="small" onclick={() => use(model)} disabled={saving || !config}>
+									Use
+								</button>
 								{#if model.cached_bytes != null}
 									<button
 										class="link danger"
 										title="Delete the downloaded files; they download again when used"
-										onclick={() => remove(model.name)}>Delete</button
+										onclick={() => remove(model.name)}
 									>
+										Delete
+									</button>
 								{/if}
 							{/if}
 						</td>
 					</tr>
 				{:else}
-					<tr
-						><td colspan="7" class="muted">The ML service is not reachable; using {current}.</td
-						></tr
-					>
+					<tr>
+						<td colspan="7" class="muted">The ML service is not reachable; using {current}.</td>
+					</tr>
 				{/each}
 			</tbody>
 		</table>
@@ -488,25 +491,26 @@
 	</p>
 	<fieldset class="choice">
 		<legend class="visually-hidden">Reranking</legend>
-		<label
-			><input type="radio" bind:group={rerank} value="auto" /> Automatic: on when the ML service runs
-			on a GPU</label
-		>
-		<label
-			><input type="radio" bind:group={rerank} value="on" /> Always (slow searches on a CPU)</label
-		>
+		<label>
+			<input type="radio" bind:group={rerank} value="auto" /> Automatic: on when the ML service runs on
+			a GPU
+		</label>
+		<label>
+			<input type="radio" bind:group={rerank} value="on" /> Always (slow searches on a CPU)
+		</label>
 		<label><input type="radio" bind:group={rerank} value="off" /> Off</label>
 	</fieldset>
 	<p class="device">
 		{reranking ? 'Search results are reranked.' : 'Search results are not reranked.'}
 	</p>
 	{#if rerankers.length}
-		<label class="model"
-			>Reranker
+		<label class="model">
+			Reranker
 			<select bind:value={rerankModel}>
 				{#each rerankers as model (model.name)}
-					<option value={model.name}>{model.name}{model.recommended ? ' (recommended)' : ''}</option
-					>
+					<option value={model.name}>
+						{model.name}{model.recommended ? ' (recommended)' : ''}
+					</option>
 				{/each}
 			</select>
 		</label>
@@ -536,8 +540,10 @@
 					onclick={saveRerank}
 					disabled={saving ||
 						!config ||
-						(rerank === config.rerank && rerankModel === config.rerank_model)}>Save</button
+						(rerank === config.rerank && rerankModel === config.rerank_model)}
 				>
+					Save
+				</button>
 			</div>
 		{/if}
 	{:else}
@@ -552,17 +558,18 @@
 		notes, scans), are read in the background, so they can be searched and AI assistants can read
 		them. Text the PDF has is used as it is. Handwriting is read poorly.
 	</p>
-	<label class="check"
-		><input type="checkbox" bind:checked={() => ocr, (on) => (ocrChoice = on)} /> Read scanned pages and
-		images</label
-	>
+	<label class="check">
+		<input type="checkbox" bind:checked={() => ocr, (on) => (ocrChoice = on)} /> Read scanned pages and
+		images
+	</label>
 	{#if ocrModels.length}
-		<label class="model"
-			>OCR model
+		<label class="model">
+			OCR model
 			<select bind:value={() => ocrModel, (name) => (ocrModelChoice = name)}>
 				{#each ocrModels as model (model.name)}
-					<option value={model.name}>{model.name}{model.recommended ? ' (recommended)' : ''}</option
-					>
+					<option value={model.name}>
+						{model.name}{model.recommended ? ' (recommended)' : ''}
+					</option>
 				{/each}
 			</select>
 		</label>
@@ -591,8 +598,9 @@
 					class="primary"
 					onclick={saveOcr}
 					disabled={saving || !config || (ocr === config.ocr && ocrModel === config.ocr_model)}
-					>Save</button
 				>
+					Save
+				</button>
 			</div>
 		{/if}
 	{:else}
@@ -659,17 +667,18 @@
 				aria-label="CPU cores"
 				disabled={!config}
 			/>
-			<span
-				>{threads === 0 || threads === null
+			<span>
+				{threads === 0 || threads === null
 					? `All${cores ? ` (${cores})` : ''}`
-					: `${threads}${cores ? ` of ${cores}` : ''}`}</span
-			>
+					: `${threads}${cores ? ` of ${cores}` : ''}`}
+			</span>
 		</label>
 		<button
 			onclick={saveThreads}
 			disabled={saving || !config || threads === (config?.ml_threads ?? admin.ml?.service?.threads)}
-			>Save</button
 		>
+			Save
+		</button>
 	</div>
 	{#if config?.ml_threads == null}
 		<p class="muted small">Not set here: the ML service uses its own setting.</p>

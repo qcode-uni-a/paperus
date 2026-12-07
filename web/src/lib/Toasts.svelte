@@ -24,9 +24,9 @@
 			<div class="body">
 				<strong>{toast.title}</strong>
 				{#if toast.text}<p>{toast.text}</p>{/if}
-				{#if toast.link}<a href={toast.link.href} onclick={() => dismiss(toast.id)}
-						>{toast.link.label}</a
-					>{/if}
+				{#if toast.link}<a href={toast.link.href} onclick={() => dismiss(toast.id)}>
+						{toast.link.label}
+					</a>{/if}
 			</div>
 			<button class="close" onclick={() => dismiss(toast.id)} aria-label="Close">
 				<Icon path={mdiClose} size={18} />

@@ -408,9 +408,9 @@
 		<div class="card row trashed">
 			<span>This paper is in the archive: kept, but left out of lists and search.</span>
 			{#if writable}
-				<button onclick={() => act(() => unarchiveItem({ path: { item_id: id } }))}
-					>Take out of the archive</button
-				>
+				<button onclick={() => act(() => unarchiveItem({ path: { item_id: id } }))}>
+					Take out of the archive
+				</button>
 			{/if}
 		</div>
 	{/if}
@@ -418,9 +418,9 @@
 	<header>
 		<div class="title">
 			<h1>
-				<Title text={item.title} />{#if isShared(item.library_id)}<span class="shared-mark"
-						><SharedIcon size={18} owner={item.library_id} /></span
-					>{/if}
+				<Title text={item.title} />{#if isShared(item.library_id)}<span class="shared-mark">
+						<SharedIcon size={18} owner={item.library_id} />
+					</span>{/if}
 			</h1>
 			{#if !item.deleted_at}
 				{#if keeping.available.includes(item.id)}<OfflineIcon size={18} />{/if}
@@ -445,26 +445,28 @@
 						</button>
 					{/if}
 					<button role="menuitem" onclick={copyBibtex}>Copy BibTeX</button>
-					<button role="menuitem" onclick={() => downloadCitations({ items: [id] }, 'bibtex')}
-						>Download BibTeX</button
-					>
+					<button role="menuitem" onclick={() => downloadCitations({ items: [id] }, 'bibtex')}>
+						Download BibTeX
+					</button>
 					{#if writable}
 						<hr />
 						<button role="menuitem" onclick={() => shareDialog?.open()}>
 							{isShared(item.library_id) ? 'Share with others…' : 'Share…'}
 						</button>
 						<button role="menuitem" onclick={() => editDialog?.open()}>Edit</button>
-						<button role="menuitem" onclick={() => mergeDialog?.open()}
-							>{item.type === 'software' || item.type === 'dataset'
+						<button role="menuitem" onclick={() => mergeDialog?.open()}>
+							{item.type === 'software' || item.type === 'dataset'
 								? 'Attach to a paper…'
-								: 'Merge into…'}</button
-						>
+								: 'Merge into…'}
+						</button>
 						{#if !item.archived_at}
 							<button
 								role="menuitem"
 								title="Kept, but left out of lists and search"
-								onclick={() => act(() => archiveItem({ path: { item_id: id } }))}>Archive</button
+								onclick={() => act(() => archiveItem({ path: { item_id: id } }))}
 							>
+								Archive
+							</button>
 						{/if}
 						<button role="menuitem" class="danger" onclick={moveToTrash}>Move to trash</button>
 					{/if}
@@ -475,8 +477,10 @@
 			{#each item.authors as author, i (i)}{i ? nameSeparator() : ''}<a
 					class="person"
 					href={authorHref(item, i)}
-					title="Papers by {writtenName(author)} in the library">{writtenName(author)}</a
-				>{/each}
+					title="Papers by {writtenName(author)} in the library"
+				>
+					{writtenName(author)}
+				</a>{/each}
 		</p>
 		{#if doi}
 			<p class="doi">
@@ -484,13 +488,16 @@
 					href="https://doi.org/{doi}"
 					target="_blank"
 					rel="noreferrer"
-					title="The paper at its publisher (opens a new tab)">DOI {doi}</a
-				>{#if item.cited_by_count !== null && item.cited_by_count !== undefined}<span
+					title="The paper at its publisher (opens a new tab)"
+				>
+					DOI {doi}
+				</a>{#if item.cited_by_count !== null && item.cited_by_count !== undefined}<span
 						class="cited"
 						title="As OpenAlex counts: by all the papers it knows, looked up each week"
-						>Cited {item.cited_by_count.toLocaleString()}
-						{item.cited_by_count === 1 ? 'time' : 'times'}</span
-					>{/if}
+					>
+						Cited {item.cited_by_count.toLocaleString()}
+						{item.cited_by_count === 1 ? 'time' : 'times'}
+					</span>{/if}
 			</p>
 		{/if}
 		{#if item.added_by && isShared(item.library_id)}
@@ -536,11 +543,11 @@
 			>
 				<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.5 0.8 7 4 1.5 7.2z" /></svg>
 				Details and files
-				<span class="count"
-					>{item.versions.length}
+				<span class="count">
+					{item.versions.length}
 					{item.versions.length === 1 ? 'version' : 'versions'}, {files}
-					{files === 1 ? 'file' : 'files'}</span
-				>
+					{files === 1 ? 'file' : 'files'}
+				</span>
 			</button>
 		{/if}
 		{#if writable}
@@ -581,18 +588,15 @@
 
 			{#if addingVersion}
 				<form class="card version-form" onsubmit={submitVersion}>
-					<label
-						>DOI <input
-							bind:value={versionDoi}
-							placeholder="Leave empty to enter details by hand"
-						/></label
-					>
+					<label>
+						DOI <input bind:value={versionDoi} placeholder="Leave empty to enter details by hand" />
+					</label>
 					{#if !versionDoi.trim()}
 						<label>Title <input bind:value={versionTitle} placeholder={item.title} /></label>
 					{/if}
 					<div class="row">
-						<label
-							>Kind
+						<label>
+							Kind
 							<select bind:value={versionKind}>
 								{#each VERSION_KINDS as kind (kind)}<option value={kind}>{kind}</option>{/each}
 							</select>
@@ -620,8 +624,10 @@
 							<button
 								class="split"
 								title="Not this paper (merged in by mistake, another work's DOI): an item of its own, with its files"
-								onclick={() => splitOff(version)}>Split off</button
+								onclick={() => splitOff(version)}
 							>
+								Split off
+							</button>
 						{/if}
 					</div>
 					{#if version.identifiers.length}
@@ -635,32 +641,35 @@
 					<ul class="files">
 						{#each version.files as file (file.id)}
 							<li class="row" class:deleted={file.deleted_at}>
-								<a href={apiHref(`/api/files/${file.id}/content`)} target="_blank" rel="noreferrer"
-									>{file.filename}</a
-								>
+								<a href={apiHref(`/api/files/${file.id}/content`)} target="_blank" rel="noreferrer">
+									{file.filename}
+								</a>
 								<span class="badge">{file.role}</span>
 								<span class="muted">{size(file.size)} · {readingStatus(file)}</span>
 								{#if file.text_status === 'failed' && !file.deleted_at}
-									<span class="problem" title={file.text_error ?? ''}
-										>{readingProblem(file.text_error)}</span
-									>
+									<span class="problem" title={file.text_error ?? ''}>
+										{readingProblem(file.text_error)}
+									</span>
 									{#if writable}
 										{#if item.identifiers.some((i) => i.scheme === 'arxiv' || i.scheme === 'doi')}
 											<button
 												onclick={() => act(() => downloadAgain({ path: { file_id: file.id } }))}
 												title="A fresh open-access copy (arXiv, or by DOI via Unpaywall) replaces this file"
-												>Download again</button
 											>
+												Download again
+											</button>
 										{/if}
-										<button onclick={() => act(() => readFileAgain({ path: { file_id: file.id } }))}
-											>Read again</button
+										<button
+											onclick={() => act(() => readFileAgain({ path: { file_id: file.id } }))}
 										>
+											Read again
+										</button>
 									{/if}
 								{/if}
 								{#if file.deleted_at}
-									<button onclick={() => act(() => restoreFile({ path: { file_id: file.id } }))}
-										>Restore</button
-									>
+									<button onclick={() => act(() => restoreFile({ path: { file_id: file.id } }))}>
+										Restore
+									</button>
 								{:else if !item.deleted_at && writable}
 									<button
 										class="danger"
@@ -695,10 +704,9 @@
 										version
 									)} and saves its PDF here, with your access to the publisher"
 									onclick={() => getWithExtension(version, publisherPage(version)!)}
-									>{getting === version.id
-										? 'Getting the PDF…'
-										: 'Get the PDF with the extension'}</button
 								>
+									{getting === version.id ? 'Getting the PDF…' : 'Get the PDF with the extension'}
+								</button>
 							{/if}
 						</div>
 					{/if}
@@ -744,23 +752,23 @@
 			<figcaption class="muted">
 				A web page saved with the paper ({webFile.filename}), shown without its scripts and without
 				loading anything from the web, so parts may be missing.
-				<a href={apiHref(`/api/files/${webFile.id}/content`)} target="_blank" rel="noreferrer"
-					>Open it alone</a
-				>
+				<a href={apiHref(`/api/files/${webFile.id}/content`)} target="_blank" rel="noreferrer">
+					Open it alone
+				</a>
 			</figcaption>
 		</figure>
 	{:else if imageFile}
 		<figure class="image">
 			{#if SHOWN_IMAGES.includes(imageFile.media_type)}
-				<a href={apiHref(`/api/files/${imageFile.id}/content`)} target="_blank" rel="noreferrer"
-					><img src="/api/files/{imageFile.id}/content" alt={plainTitle(item.title)} /></a
-				>
+				<a href={apiHref(`/api/files/${imageFile.id}/content`)} target="_blank" rel="noreferrer">
+					<img src="/api/files/{imageFile.id}/content" alt={plainTitle(item.title)} />
+				</a>
 			{:else}
 				<p class="muted">
 					Browsers cannot show this image ({imageFile.filename}).
-					<a href={apiHref(`/api/files/${imageFile.id}/content`)} target="_blank" rel="noreferrer"
-						>Open it</a
-					>
+					<a href={apiHref(`/api/files/${imageFile.id}/content`)} target="_blank" rel="noreferrer">
+						Open it
+					</a>
 				</p>
 			{/if}
 		</figure>

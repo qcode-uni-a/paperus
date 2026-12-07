@@ -159,8 +159,10 @@
 									<a
 										{href}
 										target={href.startsWith('http') ? '_blank' : undefined}
-										rel={href.startsWith('http') ? 'noopener' : undefined}>{label}</a
+										rel={href.startsWith('http') ? 'noopener' : undefined}
 									>
+										{label}
+									</a>
 								{/each}
 							</p>
 						{/if}

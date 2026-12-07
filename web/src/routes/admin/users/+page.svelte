@@ -115,9 +115,9 @@
 			<tr class:inactive={user.deactivated_at}>
 				<td class="person">
 					<Avatar name={shownName(user)} url={user.avatar_url} size={28} tone="desk" />
-					<strong>{user.username}</strong>{#if user.display_name}<span class="muted"
-							>{user.display_name}</span
-						>{/if}
+					<strong>{user.username}</strong>{#if user.display_name}<span class="muted">
+							{user.display_name}
+						</span>{/if}
 					{#if user.is_admin}<span class="badge">Administrator</span>{/if}
 					{#if user.deactivated_at}<span class="badge off">Deactivated</span>{/if}
 					{#if me}<span class="muted">(you)</span>{/if}
@@ -152,38 +152,39 @@
 			{resetting ? `New password for ${resetting.username}` : 'New user'}
 		</h2>
 		{#if !resetting}
-			<label
-				>Username <input
+			<label>
+				Username <input
 					bind:value={username}
 					required
 					maxlength="64"
 					pattern={'[\\w.@+\\-]+'}
 					autocomplete="off"
-				/></label
-			>
+				/>
+			</label>
 		{/if}
-		<label
-			>Password <input
+		<label>
+			Password <input
 				type="text"
 				bind:value={password}
 				required
 				minlength="8"
 				autocomplete="new-password"
-			/></label
-		>
+			/>
+		</label>
 		<p class="hint">
 			At least 8 characters. Shown here so you can pass it on; they can change it in Settings.
 		</p>
 		{#if !resetting}
-			<label class="check"
-				><input type="checkbox" bind:checked={makeAdmin} /> Site administrator (manages users and groups)</label
-			>
+			<label class="check">
+				<input type="checkbox" bind:checked={makeAdmin} /> Site administrator (manages users and groups)
+			</label>
 		{/if}
 		{#if dialogError}<p class="error">{dialogError}</p>{/if}
 		<div class="buttons">
 			<button type="button" onclick={() => dialog?.close()}>Cancel</button>
-			<button class="primary" disabled={saving}>{resetting ? 'Set password' : 'Create user'}</button
-			>
+			<button class="primary" disabled={saving}>
+				{resetting ? 'Set password' : 'Create user'}
+			</button>
 		</div>
 	</form>
 </dialog>

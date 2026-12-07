@@ -113,32 +113,29 @@
 </p>
 
 <div class="filters">
-	<label
-		>Level
+	<label>
+		Level
 		<select bind:value={level}>
 			{#each LEVELS as [value, label] (value)}<option {value}>{label}</option>{/each}
 		</select>
 	</label>
-	<label
-		>From
+	<label>
+		From
 		<select bind:value={source}>
 			{#each SOURCES as [value, label] (value)}<option {value}>{label}</option>{/each}
 		</select>
 	</label>
-	<label class="words"
-		>Words <input
-			type="search"
-			bind:value={words}
-			placeholder="e.g. a paper’s title or DOI"
-		/></label
-	>
+	<label class="words">
+		Words <input type="search" bind:value={words} placeholder="e.g. a paper’s title or DOI" />
+	</label>
 	<button
 		class="download"
 		onclick={download}
 		disabled={downloading}
 		title="All entries these filters show, as a text file"
-		>{downloading ? 'Downloading…' : 'Download'}</button
 	>
+		{downloading ? 'Downloading…' : 'Download'}
+	</button>
 </div>
 
 {#if error}<p class="error">{error}</p>{/if}

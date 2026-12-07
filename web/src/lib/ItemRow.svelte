@@ -121,41 +121,45 @@
 			aria-label="Select “{item.title}”"
 			onclick={(event) => selection.toggle(item.id, event.shiftKey)}
 		/>{/if}
-	<span class="corner"
-		><FileIcon files={item.files ?? []} />{#if isShared(item.library_id)}<SharedIcon
+	<span class="corner">
+		<FileIcon files={item.files ?? []} />{#if isShared(item.library_id)}<SharedIcon
 				owner={item.library_id}
 			/>{/if}{#if keeping.available.includes(item.id)}<OfflineIcon />{/if}<StarButton
 			item={item.id}
 			starred={item.favourite ?? false}
 			size={16}
-		/></span
-	>
+		/>
+	</span>
 	{#if note}<span class="note">{note}</span>{/if}
 	<a class="title" href={resolve('/items/[id]', { id: item.id })}><Title text={item.title} /></a>
 	<p class="reference">
-		{#if authors || item.year || item.container_title}<span
-				>{#if authors}{#each shown as author, i (i)}{i === 0
+		{#if authors || item.year || item.container_title}<span>
+				{#if authors}{#each shown as author, i (i)}{i === 0
 							? ''
 							: i === item.authors.length - 1
 								? ' and '
 								: ', '}<a
 							class="person"
 							href={authorHref(item, i)}
-							title="Papers by {writtenName(author)}">{author.split(',')[0].trim()}</a
-						>{/each}{#if item.authors.length > 3}{' '}et al.{/if}{/if}{#if item.year}{authors
+							title="Papers by {writtenName(author)}"
+						>
+							{author.split(',')[0].trim()}
+						</a>{/each}{#if item.authors.length > 3}{' '}et al.{/if}{/if}{#if item.year}{authors
 						? ' '
-						: ''}({item.year}){/if}{#if item.container_title}{authors || item.year ? '. ' : ''}<em
-						>{item.container_title}</em
-					>{/if}</span
-			>{/if}
+						: ''}({item.year}){/if}{#if item.container_title}{authors || item.year ? '. ' : ''}<em>
+						{item.container_title}
+					</em>{/if}
+			</span>{/if}
 		<span class="badge">{typeName(item.type)}</span>
 
 		{#each item.tags.filter((t) => t.source !== 'automatic') as tag (tag.id)}<a
 				class="tag"
 				href="{resolve('/')}?tag={tag.id}"
 				title="Papers tagged {tag.name}"
-				data-tag-color={tag.color}>{tag.name}</a
-			>{/each}
+				data-tag-color={tag.color}
+			>
+				{tag.name}
+			</a>{/each}
 		{#if item.processing}<span class="badge reading">Looking up details…</span>{/if}
 	</p>
 	{#if actions}<div class="actions">{@render actions()}</div>{/if}
