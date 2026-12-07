@@ -38,6 +38,8 @@ test('automations: one’s own switched, a group’s on its page', async ({ page
 
 	// The group's, on its page: its admin switches them.
 	await section.getByRole('link', { name: lab }).click();
+	// Settings has a "Published versions" of one's own: wait for the group's.
+	await expect(own.getByRole('heading', { name: lab, level: 2 })).toBeVisible();
 	const theirs = own.getByRole('checkbox', { name: /Published versions/ });
 	await expect(theirs).toBeChecked();
 	await theirs.uncheck();
