@@ -189,8 +189,9 @@
 				<button
 					class="danger"
 					onclick={() => remove(organize.tags.filter((tag) => selected.includes(tag.id)))}
-					>Delete</button
 				>
+					Delete
+				</button>
 				<button onclick={() => (selected = [])}>Clear</button>
 			</div>
 		{/if}
@@ -241,22 +242,22 @@
 						{#if tag.description}<p>{tag.description}</p>{/if}
 					</td>
 					<td class="number">
-						{#if tag.count}<a href="{resolve('/')}?tag={tag.id}" title="Papers tagged {tag.name}"
-								>{tag.count}</a
-							>{:else}0{/if}
+						{#if tag.count}<a href="{resolve('/')}?tag={tag.id}" title="Papers tagged {tag.name}">
+								{tag.count}
+							</a>{:else}0{/if}
 					</td>
 					<td class="wide muted">{sources(tag)}</td>
 					<td class="wide muted">
 						{#if tag.last_used}
-							<time datetime={tag.last_used} title={formatDateTime(tag.last_used)}
-								>{ago(tag.last_used)}</time
-							>
+							<time datetime={tag.last_used} title={formatDateTime(tag.last_used)}>
+								{ago(tag.last_used)}
+							</time>
 						{:else}never{/if}
 					</td>
 					<td class="wide muted">
-						<time datetime={tag.created_at} title={formatDateTime(tag.created_at)}
-							>{ago(tag.created_at)}</time
-						>
+						<time datetime={tag.created_at} title={formatDateTime(tag.created_at)}>
+							{ago(tag.created_at)}
+						</time>
 					</td>
 					<td class="actions">
 						{#if writable(tag)}
@@ -268,13 +269,13 @@
 					</td>
 				</tr>
 			{:else}
-				<tr
-					><td colspan="7" class="muted none"
-						>{filter.trim()
+				<tr>
+					<td colspan="7" class="muted none">
+						{filter.trim()
 							? `No tag matches “${filter}”.`
-							: 'All of these are keywords: tick “Show keywords” to see them.'}</td
-					></tr
-				>
+							: 'All of these are keywords: tick “Show keywords” to see them.'}
+					</td>
+				</tr>
 			{/each}
 		</tbody>
 	</table>
@@ -289,8 +290,9 @@
 	>
 		<button class="sort" onclick={() => sortBy(column)}>
 			{label}
-			<span class="arrow" aria-hidden="true">{sort === column ? (descending ? '↓' : '↑') : ''}</span
-			>
+			<span class="arrow" aria-hidden="true">
+				{sort === column ? (descending ? '↓' : '↑') : ''}
+			</span>
 		</button>
 	</th>
 {/snippet}

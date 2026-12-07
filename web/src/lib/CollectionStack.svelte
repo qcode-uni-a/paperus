@@ -45,14 +45,14 @@
 		<div class="label">
 			<!-- Long names (Zotero's "Bachelor_thesis_COMSOL") may wrap after an
 				underscore, and anywhere as a last resort. -->
-			<strong
-				>{#each collection.name.split('_') as part, index (index)}{#if index}_<wbr
-						/>{/if}{part}{/each}</strong
-			>
-			<span
-				>{collection.rules ? 'Smart · ' : ''}{collection.count}
-				{collection.count === 1 ? 'item' : 'items'}</span
-			>
+			<strong>
+				{#each collection.name.split('_') as part, index (index)}{#if index}_<wbr
+						/>{/if}{part}{/each}
+			</strong>
+			<span>
+				{collection.rules ? 'Smart · ' : ''}{collection.count}
+				{collection.count === 1 ? 'item' : 'items'}
+			</span>
 		</div>
 	</a>
 </div>

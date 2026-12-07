@@ -632,9 +632,9 @@
 				{#if sections.length}<PdfContents {sections} current={reading} {go} />{/if}
 				<span class="muted">{current} / {pdf.numPages}</span>
 				{#if back}
-					<button class="back" onclick={goBack} title="Back to where you followed the link from"
-						><Icon path={mdiArrowLeft} size={16} />Back</button
-					>
+					<button class="back" onclick={goBack} title="Back to where you followed the link from">
+						<Icon path={mdiArrowLeft} size={16} />Back
+					</button>
 				{/if}
 			</div>
 			<div class="row">
@@ -651,22 +651,28 @@
 							? 'Fluent mode: the columns one after another (click for the pages)'
 							: 'Fluent mode: the columns one after another'}
 						aria-label="Fluent mode"
-						onclick={toggleFluent}><Icon path={mdiTextLong} size={20} /></button
+						onclick={toggleFluent}
 					>
+						<Icon path={mdiTextLong} size={20} />
+					</button>
 				{/if}
 				<!-- Phones zoom by pinching. -->
 				<div class="row zoom" class:hidden={fluent}>
 					<button
 						onclick={() => (zoomIndex = Math.max(0, zoomIndex - 1))}
 						disabled={zoomIndex === 0}
-						aria-label="Zoom out">−</button
+						aria-label="Zoom out"
 					>
+						−
+					</button>
 					<span class="muted">{Math.round(ZOOMS[zoomIndex] * 100)}%</span>
 					<button
 						onclick={() => (zoomIndex = Math.min(ZOOMS.length - 1, zoomIndex + 1))}
 						disabled={zoomIndex === ZOOMS.length - 1}
-						aria-label="Zoom in">+</button
+						aria-label="Zoom in"
 					>
+						+
+					</button>
 				</div>
 				<a
 					class="open"
@@ -674,8 +680,10 @@
 					target="_blank"
 					rel="noreferrer"
 					title="Open the PDF in a new tab"
-					aria-label="Open the PDF in a new tab"><Icon path={mdiOpenInNew} size={20} /></a
+					aria-label="Open the PDF in a new tab"
 				>
+					<Icon path={mdiOpenInNew} size={20} />
+				</a>
 			</div>
 		</div>
 		{#if fluent && layouts}

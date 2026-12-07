@@ -187,15 +187,15 @@
 	{:else}
 		<div class="part">
 			{#each MAIN as [path, label, icon] (path)}
-				<a href={path} class:current={path === library ? onLibrary && !filtered : active(path)}
-					><Icon path={icon} /><span>{label}</span></a
-				>
+				<a href={path} class:current={path === library ? onLibrary && !filtered : active(path)}>
+					<Icon path={icon} /><span>{label}</span>
+				</a>
 				{#if path === collectionsPath}
 					{#each organize.collections.filter((c) => c.pinned) as pinned (pinned.id)}
 						{@const href = resolve('/collections/[id]', { id: pinned.id })}
-						<a {href} class="sub" class:current={page.url.pathname === href}
-							><span>{pinned.name}</span></a
-						>
+						<a {href} class="sub" class:current={page.url.pathname === href}>
+							<span>{pinned.name}</span>
+						</a>
 					{/each}
 				{/if}
 			{/each}
@@ -206,12 +206,12 @@
 			<span class="group">Manage</span>
 			{#each MANAGE as [path, label, icon] (path)}
 				{@const badge = badges[path]}
-				<a href={path} class:current={active(path)}
-					><Icon path={icon} /><span>{label}</span>
-					{#if badge?.count}<span class="count" title={badge.title}
-							>{badge.count}<span class="visually-hidden">: {badge.title}</span></span
-						>{/if}</a
-				>
+				<a href={path} class:current={active(path)}>
+					<Icon path={icon} /><span>{label}</span>
+					{#if badge?.count}<span class="count" title={badge.title}>
+							{badge.count}<span class="visually-hidden">: {badge.title}</span>
+						</span>{/if}
+				</a>
 			{/each}
 		</div>
 	{/if}

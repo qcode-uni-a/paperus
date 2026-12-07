@@ -54,8 +54,9 @@
 		{/if}
 		{#if stats.storage.backups_bytes != null}
 			<p>
-				Backups: <strong>{formatSize(stats.storage.backups_bytes)}</strong
-				>{#if stats.storage.backups_disk}, on another disk with {formatSize(
+				Backups: <strong>
+					{formatSize(stats.storage.backups_bytes)}
+				</strong>{#if stats.storage.backups_disk}, on another disk with {formatSize(
 						stats.storage.backups_disk.free
 					)} free of {formatSize(stats.storage.backups_disk.total)}{:else}, on the same disk{/if}.
 			</p>

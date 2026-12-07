@@ -62,10 +62,10 @@
 			/>
 			<span>
 				<label for="own-papers"><strong>Add my papers</strong></label>
-				<small
-					>Each morning, your papers that OpenAlex lists under your ORCID iD and that are not in a
-					library you can see yet are added; new ones are celebrated. One you remove stays out.</small
-				>
+				<small>
+					Each morning, your papers that OpenAlex lists under your ORCID iD and that are not in a
+					library you can see yet are added; new ones are celebrated. One you remove stays out.
+				</small>
 				{#if automations.own_papers}
 					<label class="into">
 						<small>Into</small>
@@ -74,18 +74,18 @@
 							disabled={!automations.can_change || saving}
 							onchange={(event) => change({ own_papers_to: event.currentTarget.value })}
 						>
-							<option value={LIKE_NEW}
-								>where your new papers go ({libraryName(defaultLibrary()?.id)})</option
-							>
+							<option value={LIKE_NEW}>
+								where your new papers go ({libraryName(defaultLibrary()?.id)})
+							</option>
 							{#each writableLibraries() as library (library.id)}
 								<option value={library.id}>{libraryName(library.id)}</option>
 							{/each}
 						</select>
 					</label>
 				{/if}
-				{#if !orcid && automations.own_papers}<small class="note"
-						>Needs your ORCID iD (under Account, above).</small
-					>{/if}
+				{#if !orcid && automations.own_papers}<small class="note">
+						Needs your ORCID iD (under Account, above).
+					</small>{/if}
 			</span>
 		</div>
 	{/if}
@@ -98,13 +98,13 @@
 		/>
 		<span>
 			<strong>Published versions</strong>
-			<small
-				>The journal versions of preprints here are looked for and added to them (where they are),
-				to cite.</small
-			>
-			{#if !server.find_published}<small class="note"
-					>Off on this server for now: the administrator decides.</small
-				>{/if}
+			<small>
+				The journal versions of preprints here are looked for and added to them (where they are), to
+				cite.
+			</small>
+			{#if !server.find_published}<small class="note">
+					Off on this server for now: the administrator decides.
+				</small>{/if}
 		</span>
 	</label>
 	<label class="option">
@@ -116,13 +116,13 @@
 		/>
 		<span>
 			<strong>Free PDFs</strong>
-			<small
-				>Papers here without a file get their open-access copy, where one exists (found through
-				Unpaywall).</small
-			>
-			{#if !server.open_access}<small class="note"
-					>Off on this server for now: the administrator decides.</small
-				>{/if}
+			<small>
+				Papers here without a file get their open-access copy, where one exists (found through
+				Unpaywall).
+			</small>
+			{#if !server.open_access}<small class="note">
+					Off on this server for now: the administrator decides.
+				</small>{/if}
 		</span>
 	</label>
 </fieldset>

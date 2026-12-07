@@ -104,23 +104,26 @@
 		<h2 id="share-title">Share</h2>
 		<fieldset class="modes">
 			<legend class="visually-hidden">Share with</legend>
-			<label class="mode"><input type="radio" bind:group={mode} value="people" /> With people</label
-			>
-			<label class="mode"
-				><input type="radio" bind:group={mode} value="group" disabled={!groups.length} /> With a group</label
-			>
+			<label class="mode">
+				<input type="radio" bind:group={mode} value="people" /> With people
+			</label>
+			<label class="mode">
+				<input type="radio" bind:group={mode} value="group" disabled={!groups.length} /> With a group
+			</label>
 		</fieldset>
 
 		{#if mode === 'people'}
 			<div class="people">
 				{#each people as user (user.id)}
-					<span class="chip"
-						>{shown(user)}<button
+					<span class="chip">
+						{shown(user)}<button
 							type="button"
 							aria-label="Remove {shown(user)}"
-							onclick={() => (people = people.filter((p) => p.id !== user.id))}>×</button
-						></span
-					>
+							onclick={() => (people = people.filter((p) => p.id !== user.id))}
+						>
+							×
+						</button>
+					</span>
 				{/each}
 				<input
 					type="search"
@@ -133,10 +136,10 @@
 			{#if found.length}
 				<div class="found">
 					{#each found as user (user.id)}
-						<button type="button" class="pick" onclick={() => pick(user)}
-							>{shown(user)}
-							{#if user.display_name}<span class="muted">{user.username}</span>{/if}</button
-						>
+						<button type="button" class="pick" onclick={() => pick(user)}>
+							{shown(user)}
+							{#if user.display_name}<span class="muted">{user.username}</span>{/if}
+						</button>
 					{/each}
 				</div>
 			{/if}
@@ -172,9 +175,9 @@
 		{#if error}<p class="error">{error}</p>{/if}
 		<div class="buttons">
 			<button type="button" onclick={() => dialog?.close()}>Cancel</button>
-			<button class="primary" disabled={saving || (mode === 'people' ? !people.length : !group)}
-				>{mode === 'people' && people.length ? `Share with ${withWhom}` : 'Share'}</button
-			>
+			<button class="primary" disabled={saving || (mode === 'people' ? !people.length : !group)}>
+				{mode === 'people' && people.length ? `Share with ${withWhom}` : 'Share'}
+			</button>
 		</div>
 	</form>
 </dialog>

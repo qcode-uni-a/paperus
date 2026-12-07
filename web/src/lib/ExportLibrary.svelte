@@ -197,20 +197,20 @@
 	<fieldset>
 		<legend>Format</legend>
 		{#each FORMATS as option (option.value)}
-			<label class="check"
-				><input type="radio" bind:group={format} value={option.value} />
-				<span>{option.label}{' '}<small>— {option.help}</small></span></label
-			>
+			<label class="check">
+				<input type="radio" bind:group={format} value={option.value} />
+				<span>{option.label}{' '}<small>— {option.help}</small></span>
+			</label>
 		{/each}
 	</fieldset>
 	{#if organize.libraries.length > 1}
 		<fieldset>
 			<legend>Whose</legend>
 			{#each organize.libraries as library (library.id)}
-				<label class="check" style:margin-left="{library.path.length * 20}px"
-					><input type="checkbox" bind:group={owners} value={library.id} />
-					{library.kind === 'personal' ? 'My own papers' : library.name}</label
-				>
+				<label class="check" style:margin-left="{library.path.length * 20}px">
+					<input type="checkbox" bind:group={owners} value={library.id} />
+					{library.kind === 'personal' ? 'My own papers' : library.name}
+				</label>
 			{/each}
 			{#if !owners.length}<small class="error">Choose at least one.</small>{/if}
 		</fieldset>
@@ -219,26 +219,26 @@
 		<legend>What</legend>
 		{#each PARTS as part (part.key)}
 			{@const cannot = CANNOT[format][part.key]}
-			<label class="check" class:off={cannot}
-				><input
+			<label class="check" class:off={cannot}>
+				<input
 					type="checkbox"
 					checked={!cannot && include[part.key]}
 					disabled={!!cannot}
 					onchange={(event) => (include[part.key] = event.currentTarget.checked)}
 				/>
-				<span
-					>{part.label}{#if cannot}{' '}<small>— {cannot}</small>{:else if part.help}{' '}<small
-							>— {part.help}</small
-						>{/if}</span
-				></label
-			>
+				<span>
+					{part.label}{#if cannot}{' '}<small>— {cannot}</small>{:else if part.help}{' '}<small>
+							— {part.help}
+						</small>{/if}
+				</span>
+			</label>
 		{/each}
-		<label class="check"
-			><input type="checkbox" bind:checked={trash} /> <span>Also what is in the trash</span></label
-		>
+		<label class="check">
+			<input type="checkbox" bind:checked={trash} /> <span>Also what is in the trash</span>
+		</label>
 	</fieldset>
-	<label class="only"
-		>Papers
+	<label class="only">
+		Papers
 		<select bind:value={only}>
 			<option value="">All</option>
 			{#each flatTree() as { collection: c } (c.id)}
@@ -277,9 +277,9 @@
 					<small>Waiting to start…</small>
 				{:else if record.status === 'running'}
 					<progress value={record.done} max={record.total || 1}></progress>
-					<small
-						>{record.total ? `${record.done} of ${record.total}` : 'Reading the library…'}</small
-					>
+					<small>
+						{record.total ? `${record.done} of ${record.total}` : 'Reading the library…'}
+					</small>
 				{:else if record.status === 'failed'}
 					<p class="error">{record.error}</p>
 				{:else if record.status === 'expired'}
@@ -293,23 +293,25 @@
 							<li>
 								<a
 									href={apiHref(`/api/exports/${record.id}/parts/${part.part}`)}
-									download={part.name}>Download{numbered ? ` part ${part.part}` : ''}</a
+									download={part.name}
 								>
+									Download{numbered ? ` part ${part.part}` : ''}
+								</a>
 								<small>{part.name}, {fileSize(part.size)}</small>
 							</li>
 						{/each}
 					</ul>
 				{/if}
 				{#if record.status === 'waiting' || record.status === 'running'}
-					<small
-						>You get a notification (the bell) as each zip is ready; you can leave this page.</small
-					>
+					<small>
+						You get a notification (the bell) as each zip is ready; you can leave this page.
+					</small>
 				{:else if record.status === 'done' && record.expires_at}
-					<small
-						>Until {formatDateTime(record.expires_at)}{record.parts.length > 1
+					<small>
+						Until {formatDateTime(record.expires_at)}{record.parts.length > 1
 							? '. Unpack all zips into one folder.'
-							: '.'}</small
-					>
+							: '.'}
+					</small>
 				{/if}
 			</li>
 		{/each}

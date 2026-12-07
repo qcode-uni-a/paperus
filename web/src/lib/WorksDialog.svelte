@@ -59,9 +59,9 @@
 {#snippet work(item: WorkOut)}
 	<span class="work">
 		<span class="title">{item.title}</span>
-		<small class="muted"
-			>{[item.journal, item.year].filter(Boolean).join(', ') || `DOI ${item.doi}`}</small
-		>
+		<small class="muted">
+			{[item.journal, item.year].filter(Boolean).join(', ') || `DOI ${item.doi}`}
+		</small>
 	</span>
 {/snippet}
 
@@ -86,11 +86,9 @@
 			<ul class="scroll">
 				{#each missing as item (item.doi)}
 					<li>
-						<label
-							><input type="checkbox" bind:group={chosen} value={item.doi} />{@render work(
-								item
-							)}</label
-						>
+						<label>
+							<input type="checkbox" bind:group={chosen} value={item.doi} />{@render work(item)}
+						</label>
 					</li>
 				{/each}
 			</ul>
@@ -110,13 +108,13 @@
 	{/if}
 	<footer>
 		{#if missing.length && writableLibraries().length > 1}
-			<label class="owner"
-				>Add to <select bind:value={owner}>
+			<label class="owner">
+				Add to <select bind:value={owner}>
 					{#each writableLibraries() as library (library.id)}
 						<option value={library.id}>{libraryName(library.id)}</option>
 					{/each}
-				</select></label
-			>
+				</select>
+			</label>
 		{/if}
 		<div class="buttons">
 			<button onclick={() => dialog?.close()}>Close</button>

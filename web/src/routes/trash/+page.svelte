@@ -118,8 +118,9 @@
 	{/each}
 	{#each notes as note (note.id)}
 		<NoteRow {note}>
-			{#snippet actions()}<button onclick={() => restoreWritten(note.id)}>Restore</button
-				>{@render gone(note.deleted_at)}{/snippet}
+			{#snippet actions()}<button onclick={() => restoreWritten(note.id)}>
+					Restore
+				</button>{@render gone(note.deleted_at)}{/snippet}
 		</NoteRow>
 	{/each}
 </ul>

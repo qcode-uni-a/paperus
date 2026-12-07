@@ -174,11 +174,11 @@
 			     Keyboards edit through the ⋯ menu. -->
 			<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 			<div class="body" onclick={() => writable(collection) && edit(collection)}>
-				<strong
-					>{collection.name}{#if isShared(collection.library_id)}<span class="shared-mark"
-							><SharedIcon size={15} owner={collection.library_id} /></span
-						>{/if}</strong
-				>
+				<strong>
+					{collection.name}{#if isShared(collection.library_id)}<span class="shared-mark">
+							<SharedIcon size={15} owner={collection.library_id} />
+						</span>{/if}
+				</strong>
 				<span class="counts">{counts(collection)}</span>
 				{#if collection.description}<span class="description">{collection.description}</span>{/if}
 			</div>

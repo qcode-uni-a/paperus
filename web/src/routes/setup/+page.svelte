@@ -291,24 +291,24 @@
 				Manages users, groups and settings. You can make others administrators later.
 			</p>
 			<label>Username <input bind:value={username} autocomplete="username" required /></label>
-			<label
-				>Password <input
+			<label>
+				Password <input
 					type="password"
 					bind:value={password}
 					autocomplete="new-password"
 					minlength="8"
 					required
-				/></label
-			>
-			<label
-				>Password again <input
+				/>
+			</label>
+			<label>
+				Password again <input
 					type="password"
 					bind:value={repeat}
 					autocomplete="new-password"
 					minlength="8"
 					required
-				/></label
-			>
+				/>
+			</label>
 			{#if error}<p class="error">{error}</p>{/if}
 			<div class="buttons">
 				<button type="button" onclick={() => (choice = null)}>Back</button>
@@ -358,8 +358,10 @@
 							{#each advice.links as [href, text], i (href)}{#if i}{' · '}{/if}<a
 									{href}
 									target="_blank"
-									rel="noopener">{text}</a
-								>{/each}
+									rel="noopener"
+								>
+									{text}
+								</a>{/each}
 						</p>
 					{:else if ml.service?.device !== 'cuda'}
 						<p class="muted">
@@ -367,19 +369,21 @@
 							service can also run on another machine with an NVIDIA GPU (<a
 								href={ELSEWHERE_HELP}
 								target="_blank"
-								rel="noopener">On another machine</a
-							>).
+								rel="noopener"
+							>
+								On another machine
+							</a>).
 						</p>
 					{/if}
 				</div>
 				{#if config && offersMultimodal}
-					<label class="inline"
-						><input
+					<label class="inline">
+						<input
 							type="checkbox"
 							checked={multimodalOn}
 							onchange={(event) => (multimodal = event.currentTarget.checked)}
-						/> Multimodal search: figures found by what they show</label
-					>
+						/> Multimodal search: figures found by what they show
+					</label>
 					<p class="muted small">
 						One model reads passages and figures alike, another reranks both. Needs the ML service
 						on a GPU with about 6 GB{bigGpu
@@ -388,8 +392,8 @@
 					</p>
 				{/if}
 				{#if config && embedders.length}
-					<label
-						>Model for search by meaning
+					<label>
+						Model for search by meaning
 						<select bind:value={embeddingModel}>
 							{#each embedders as model (model.name)}
 								<option value={model.name}>{sized(model)}</option>
@@ -401,8 +405,8 @@
 						{described?.description ?? ''} Choose it now, while the library is empty: changing it later
 						computes the vectors of the whole library again.
 					</p>
-					<label
-						>Reranking
+					<label>
+						Reranking
 						<select bind:value={rerank}>
 							<option value="auto">Automatic: on when the ML service runs on a GPU</option>
 							<option value="on">Always (searches take seconds on a CPU)</option>
@@ -410,8 +414,8 @@
 						</select>
 					</label>
 					{#if rerank !== 'off' && rerankers.length}
-						<label
-							>Reranker
+						<label>
+							Reranker
 							<select bind:value={rerankModel}>
 								{#each rerankers as model (model.name)}
 									<option value={model.name}>{sized(model)}</option>
@@ -422,12 +426,12 @@
 							{rerankers.find((m) => m.name === rerankModel)?.description ?? ''}
 						</p>
 					{/if}
-					<label class="inline"
-						><input type="checkbox" bind:checked={ocr} /> Read scanned pages (OCR)</label
-					>
+					<label class="inline">
+						<input type="checkbox" bind:checked={ocr} /> Read scanned pages (OCR)
+					</label>
 					{#if ocr && readers.length}
-						<label
-							>OCR model
+						<label>
+							OCR model
 							<select bind:value={ocrModel}>
 								{#each readers as model (model.name)}
 									<option value={model.name}>{sized(model)}</option>
@@ -459,8 +463,8 @@
 				<span>Register this redirect address at the identity provider:</span>
 				<code>{redirectUri || '…'}</code>
 			</div>
-			<label
-				>Identity provider
+			<label>
+				Identity provider
 				<span class="with-button">
 					<input
 						type="url"
@@ -528,11 +532,11 @@
 								onclick={() => choose(backup.name)}
 							>
 								<strong>{formatDateTime(backup.created_at)}</strong>
-								<span
-									>{backup.items} papers, {backup.with_files
+								<span>
+									{backup.items} papers, {backup.with_files
 										? `${backup.files} files`
-										: 'database only'}, paperus {backup.paperus_version}</span
-								>
+										: 'database only'}, paperus {backup.paperus_version}
+								</span>
 							</button>
 						</li>
 					{/each}
@@ -553,9 +557,9 @@
 							</p>
 						{:else}
 							<p>
-								<strong
-									>{check.missing} of {check.needed} files are neither in the backup nor in the file storage.</strong
-								>
+								<strong>
+									{check.missing} of {check.needed} files are neither in the backup nor in the file storage.
+								</strong>
 								{check.with_files
 									? 'The backup is incomplete.'
 									: 'This backup has no files, and the storage lacks them.'}

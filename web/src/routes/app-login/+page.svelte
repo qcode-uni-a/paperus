@@ -61,8 +61,9 @@
 		</p>
 		<div class="actions">
 			<button onclick={() => answer(false)} disabled={busy}>Cancel</button>
-			<button class="primary" onclick={() => answer(true)} disabled={busy}>Log in to the app</button
-			>
+			<button class="primary" onclick={() => answer(true)} disabled={busy}>
+				Log in to the app
+			</button>
 		</div>
 		<p class="hint">
 			Only if you just asked for it in the app. Logging out in the app ends this login.

@@ -85,9 +85,9 @@
 			<strong>{report.deep ? report.damaged : '–'}</strong><span>changed (deep check)</span>
 		</div>
 		<div>
-			<strong>{report.unused}</strong><span
-				>unused{report.unused ? `, ${formatSize(report.unused_bytes)}` : ''}</span
-			>
+			<strong>{report.unused}</strong><span>
+				unused{report.unused ? `, ${formatSize(report.unused_bytes)}` : ''}
+			</span>
 		</div>
 	</div>
 	<p class="muted small">
@@ -103,9 +103,9 @@
 		<ul class="problems">
 			{#each report.problems as problem (problem.file_id)}
 				<li>
-					<a href={resolve('/items/[id]', { id: problem.item_id })}
-						><Title text={problem.title} /></a
-					>
+					<a href={resolve('/items/[id]', { id: problem.item_id })}>
+						<Title text={problem.title} />
+					</a>
 					<span class="muted">{problem.filename}</span>
 				</li>
 			{/each}
@@ -121,9 +121,9 @@
 	</button>
 	<button onclick={() => run('integrity-deep')} disabled={running}>Check deeply</button>
 	{#if report?.unused}
-		<button class="danger-button" onclick={() => run('integrity-clean')} disabled={running}
-			>Remove {report.unused} unused</button
-		>
+		<button class="danger-button" onclick={() => run('integrity-clean')} disabled={running}>
+			Remove {report.unused} unused
+		</button>
 	{/if}
 </div>
 

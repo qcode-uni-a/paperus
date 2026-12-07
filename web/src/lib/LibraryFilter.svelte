@@ -72,9 +72,9 @@
 		{@render count()}
 		<div class="tools">
 			<span class="sorting"><SortControl /></span>
-			<button class="toggle" class:active={!isEmpty(filter)} aria-expanded={open} onclick={toggle}
-				><Icon path={mdiFilterVariant} size={18} />Filter</button
-			>
+			<button class="toggle" class:active={!isEmpty(filter)} aria-expanded={open} onclick={toggle}>
+				<Icon path={mdiFilterVariant} size={18} />Filter
+			</button>
 		</div>
 	</div>
 	{#if !isEmpty(filter)}
@@ -85,8 +85,10 @@
 				class="link"
 				title="A collection that always holds the papers matching these rules"
 				onclick={() => dialog?.open(undefined, true, filter.rules)}
-				disabled={!!filter.author}>Save as smart collection</button
+				disabled={!!filter.author}
 			>
+				Save as smart collection
+			</button>
 		</div>
 	{/if}
 	{#if open}
@@ -98,8 +100,10 @@
 					<button
 						class="link"
 						onclick={() => show({ rules: filter.rules, author: '' })}
-						aria-label="Remove the author">×</button
+						aria-label="Remove the author"
 					>
+						×
+					</button>
 				</p>
 			{/if}
 		</div>

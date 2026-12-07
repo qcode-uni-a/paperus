@@ -157,29 +157,31 @@
 		ontoggle={(opened) => toggle('account', opened)}
 	>
 		<form class="form" onsubmit={saveProfile}>
-			<label
-				>Display name <input
+			<label>
+				Display name <input
 					bind:value={displayName}
 					maxlength="100"
 					placeholder={session.user?.username}
 					autocomplete="name"
-				/><small
-					>What others see, e.g. in groups and as who added a paper. Empty: your username ({session
-						.user?.username}).</small
-				></label
-			>
-			<label
-				>ORCID iD <input
+				/><small>
+					What others see, e.g. in groups and as who added a paper. Empty: your username ({session
+						.user?.username}).
+				</small>
+			</label>
+			<label>
+				ORCID iD <input
 					bind:value={orcid}
 					placeholder="0000-0002-1825-0097"
 					autocomplete="off"
 					spellcheck="false"
-				/><small
-					>Finds you among the authors. Only you see it.{#if session.user?.author_id}{' '}<a
-							href={resolve('/authors/[id]', { id: session.user.author_id })}>Your author page</a
-						>{:else if session.user?.orcid}{' '}No paper of yours with it is here yet.{/if}</small
-				></label
-			>
+				/><small>
+					Finds you among the authors. Only you see it.{#if session.user?.author_id}{' '}<a
+							href={resolve('/authors/[id]', { id: session.user.author_id })}
+						>
+							Your author page
+						</a>{:else if session.user?.orcid}{' '}No paper of yours with it is here yet.{/if}
+				</small>
+			</label>
 			{#if profileError}<p class="error">{profileError}</p>{/if}
 			{#if profileMessage}<p class="saved" aria-live="polite">{profileMessage}</p>{/if}
 			<div><button class="primary" disabled={!profileChanged}>Save</button></div>
@@ -208,32 +210,32 @@
 		{/if}
 		<h3>Password</h3>
 		<form class="form" onsubmit={savePassword}>
-			<label
-				>Current password <input
+			<label>
+				Current password <input
 					type="password"
 					bind:value={current}
 					autocomplete="current-password"
 					required
-				/></label
-			>
-			<label
-				>New password <input
+				/>
+			</label>
+			<label>
+				New password <input
 					type="password"
 					bind:value={next}
 					autocomplete="new-password"
 					minlength="8"
 					required
-				/></label
-			>
-			<label
-				>New password again <input
+				/>
+			</label>
+			<label>
+				New password again <input
 					type="password"
 					bind:value={repeat}
 					autocomplete="new-password"
 					minlength="8"
 					required
-				/></label
-			>
+				/>
+			</label>
 			{#if passwordError}<p class="error">{passwordError}</p>{/if}
 			{#if passwordMessage}<p class="saved" aria-live="polite">{passwordMessage}</p>{/if}
 			<div><button disabled={saving}>Change password</button></div>
@@ -266,11 +268,11 @@
 					/>
 					<span>
 						<strong>{libraryName(library.id)}</strong>
-						<small
-							>{library.kind === 'personal'
+						<small>
+							{library.kind === 'personal'
 								? 'Private: only you see them, until you share them'
-								: 'Shared with the group'}</small
-						>
+								: 'Shared with the group'}
+						</small>
 					</span>
 				</label>
 			{/each}

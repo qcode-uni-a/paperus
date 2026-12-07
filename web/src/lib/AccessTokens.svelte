@@ -161,29 +161,29 @@
 	{#if !created}
 		<form onsubmit={create}>
 			<h2 id="token-title">New access token</h2>
-			<label
-				>Name <input
+			<label>
+				Name <input
 					bind:value={name}
 					required
 					maxlength="100"
 					placeholder="e.g. Claude on my laptop"
-				/></label
-			>
+				/>
+			</label>
 			<fieldset>
 				<legend>What it may do</legend>
 				{#each PRESETS as option (option.id)}
-					<label class="option"
-						><input type="radio" bind:group={preset} value={option.id} />
-						<span><strong>{option.label}</strong><small>{option.help}</small></span></label
-					>
+					<label class="option">
+						<input type="radio" bind:group={preset} value={option.id} />
+						<span><strong>{option.label}</strong><small>{option.help}</small></span>
+					</label>
 				{/each}
 				{#if preset === 'custom'}
 					<div class="scopes">
 						{#each SCOPES as scope (scope.value)}
-							<label class="check"
-								><input type="checkbox" bind:group={custom} value={scope.value} />
-								{scope.label}</label
-							>
+							<label class="check">
+								<input type="checkbox" bind:group={custom} value={scope.value} />
+								{scope.label}
+							</label>
 						{/each}
 					</div>
 				{/if}
@@ -191,28 +191,28 @@
 			{#if organize.libraries.length > 1}
 				<fieldset>
 					<legend>Whose things</legend>
-					<label class="option"
-						><input type="radio" bind:group={limited} value={false} />
-						<span><strong>Everything I can see</strong></span></label
-					>
-					<label class="option"
-						><input type="radio" bind:group={limited} value={true} />
-						<span><strong>Only some</strong></span></label
-					>
+					<label class="option">
+						<input type="radio" bind:group={limited} value={false} />
+						<span><strong>Everything I can see</strong></span>
+					</label>
+					<label class="option">
+						<input type="radio" bind:group={limited} value={true} />
+						<span><strong>Only some</strong></span>
+					</label>
 					{#if limited}
 						<div class="scopes">
 							{#each organize.libraries as library (library.id)}
-								<label class="check"
-									><input type="checkbox" bind:group={owners} value={library.id} />
-									{libraryName(library.id)}</label
-								>
+								<label class="check">
+									<input type="checkbox" bind:group={owners} value={library.id} />
+									{libraryName(library.id)}
+								</label>
 							{/each}
 						</div>
 					{/if}
 				</fieldset>
 			{/if}
-			<label
-				>Expires
+			<label>
+				Expires
 				<select bind:value={expiry}>
 					<option value={null}>Never</option>
 					<option value={30}>In 30 days</option>
@@ -223,9 +223,9 @@
 			{#if error}<p class="error">{error}</p>{/if}
 			<div class="buttons">
 				<button type="button" onclick={() => dialog?.close()}>Cancel</button>
-				<button class="primary" disabled={saving || !scopes.length || (limited && !owners.length)}
-					>Create token</button
-				>
+				<button class="primary" disabled={saving || !scopes.length || (limited && !owners.length)}>
+					Create token
+				</button>
 			</div>
 		</form>
 	{:else}

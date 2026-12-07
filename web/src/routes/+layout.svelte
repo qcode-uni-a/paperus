@@ -77,9 +77,9 @@
 			>
 				<span></span><span></span><span></span>
 			</button>
-			<a class="brand" href={resolve('/')}
-				><img src={asset('favicon.svg')} alt="" width="30" height="30" />paperus</a
-			>
+			<a class="brand" href={resolve('/')}>
+				<img src={asset('favicon.svg')} alt="" width="30" height="30" />paperus
+			</a>
 		</div>
 		{#if session.user && !noSearch}<div class="find"><SearchBar /></div>{:else}<span class="spacer"
 			></span>{/if}

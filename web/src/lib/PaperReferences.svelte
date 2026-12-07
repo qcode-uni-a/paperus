@@ -160,65 +160,67 @@
 		{#if references.length === 0}
 			<p class="muted">
 				{list.checked_at ? 'No reference list found yet.' : 'Not looked for yet.'}
-				<button class="link" onclick={lookAgain} disabled={looking}
-					>{looking ? 'Looking…' : 'Look again'}</button
-				>
+				<button class="link" onclick={lookAgain} disabled={looking}>
+					{looking ? 'Looking…' : 'Look again'}
+				</button>
 			</p>
 		{:else}
 			<p class="head">
 				<span class="muted">{SOURCES[list.source ?? ''] ?? ''}</span>
 				{#if links.length}
-					<button class="link" onclick={importAll}
-						>Import all {links.length} {links.length === 1 ? 'link' : 'links'}</button
-					>
+					<button class="link" onclick={importAll}>
+						Import all {links.length}
+						{links.length === 1 ? 'link' : 'links'}
+					</button>
 				{/if}
-				<button class="link" onclick={lookAgain} disabled={looking}
-					>{looking ? 'Looking…' : 'Look again'}</button
-				>
+				<button class="link" onclick={lookAgain} disabled={looking}>
+					{looking ? 'Looking…' : 'Look again'}
+				</button>
 			</p>
 			<ol>
 				{#each shown as reference (reference.position)}
 					{@const link = outward(reference)}
 					<li value={reference.position}>
 						{#if reference.item}
-							<a href={resolve('/items/[id]', { id: reference.item.id })}
-								><Title text={reference.item.title} /></a
-							>
-							{#if byline(reference.item.authors, reference.item.year)}<span class="by"
-									>{byline(reference.item.authors, reference.item.year)}</span
-								>{/if}
+							<a href={resolve('/items/[id]', { id: reference.item.id })}>
+								<Title text={reference.item.title} />
+							</a>
+							{#if byline(reference.item.authors, reference.item.year)}<span class="by">
+									{byline(reference.item.authors, reference.item.year)}
+								</span>{/if}
 						{:else}
-							{#if !bare(reference)}<span class="text"
-									>{#if reference.title}<Title
-											text={reference.title}
-										/>{:else}{reference.text}{/if}</span
-								>{/if}
-							{#if reference.title}<span class="by"
-									>{details(reference) ||
-										(reference.text.toLowerCase().startsWith('doi:') ? '' : reference.text)}</span
-								>{/if}
+							{#if !bare(reference)}<span class="text">
+									{#if reference.title}<Title text={reference.title} />{:else}{reference.text}{/if}
+								</span>{/if}
+							{#if reference.title}<span class="by">
+									{details(reference) ||
+										(reference.text.toLowerCase().startsWith('doi:') ? '' : reference.text)}
+								</span>{/if}
 							<span class="actions">
-								{#if link}<a class="out" href={link.href} target="_blank" rel="noopener noreferrer"
-										>{link.label}</a
-									>{/if}
+								{#if link}<a class="out" href={link.href} target="_blank" rel="noopener noreferrer">
+										{link.label}
+									</a>{/if}
 								{#if reference.doi || reference.arxiv}
 									<button
 										class="link"
 										onclick={() => add(reference)}
 										disabled={!!busy[reference.position]}
-										>{busy[reference.position] === 'adding' ? 'Importing…' : 'Import'}</button
 									>
+										{busy[reference.position] === 'adding' ? 'Importing…' : 'Import'}
+									</button>
 								{:else if !reference.url}
 									<button
 										class="link"
 										title="Look for it on Crossref"
 										onclick={() => find(reference)}
 										disabled={!!busy[reference.position]}
-										>{busy[reference.position] === 'finding' ? 'Finding…' : 'Find'}</button
 									>
+										{busy[reference.position] === 'finding' ? 'Finding…' : 'Find'}
+									</button>
 								{/if}
-								{#if notes[reference.position]}<span class="note">{notes[reference.position]}</span
-									>{/if}
+								{#if notes[reference.position]}<span class="note">
+										{notes[reference.position]}
+									</span>{/if}
 							</span>
 						{/if}
 					</li>
@@ -237,9 +239,9 @@
 			{#each citing as paper (paper.id)}
 				<li>
 					<a href={resolve('/items/[id]', { id: paper.id })}><Title text={paper.title} /></a>
-					{#if byline(paper.authors, paper.year)}<span class="by"
-							>{byline(paper.authors, paper.year)}</span
-						>{/if}
+					{#if byline(paper.authors, paper.year)}<span class="by">
+							{byline(paper.authors, paper.year)}
+						</span>{/if}
 				</li>
 			{/each}
 		</ul>

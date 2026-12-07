@@ -147,8 +147,10 @@
 <h1>Jobs</h1>
 <p class="muted lead">
 	Live, updated every 3 seconds. How many run at once and when the night jobs run: <a
-		href="{resolve('/admin/settings')}?open=jobs">Settings → Job settings</a
-	>.
+		href="{resolve('/admin/settings')}?open=jobs"
+	>
+		Settings → Job settings
+	</a>.
 </p>
 
 <div class="tiles">
@@ -164,9 +166,9 @@
 	<section class="card import">
 		<div class="row">
 			<strong>Importing {running.filename}</strong>
-			<span class="muted"
-				>{running.total ? `${running.done} of ${running.total}` : 'starting…'}</span
-			>
+			<span class="muted">
+				{running.total ? `${running.done} of ${running.total}` : 'starting…'}
+			</span>
 		</div>
 		<progress value={running.done} max={running.total || 1}></progress>
 	</section>
@@ -234,9 +236,9 @@
 				{/if}
 				<div class="buttons">
 					{#if stats.files_failed}
-						<button class="primary" onclick={() => run('text-failed')}
-							>Read failed files again</button
-						>
+						<button class="primary" onclick={() => run('text-failed')}>
+							Read failed files again
+						</button>
 					{/if}
 					<button onclick={() => run('text')}>Read waiting files now</button>
 					<button onclick={() => run('text-all')}>Read all files again</button>
@@ -258,18 +260,21 @@
 					<button
 						onclick={() => run('references')}
 						title="Find papers' reference lists: Crossref for journals' papers, arXiv's LaTeX sources for preprints, else the PDFs (a few dozen at a time)"
-						>Look for reference lists</button
 					>
+						Look for reference lists
+					</button>
 					<button
 						onclick={() => run('published')}
 						title="Ask arXiv and OpenAlex for the published versions of preprints (a few dozen at a time)"
-						>Look for published versions</button
 					>
+						Look for published versions
+					</button>
 					<button
 						onclick={() => run('authors')}
 						title="Link the authors of papers added or changed to people (it runs every 5 minutes by itself)"
-						>Link authors now</button
 					>
+						Link authors now
+					</button>
 				</div>
 			{:else if q.queue === 'ml' && stats}
 				<progress value={stats.embedded} max={stats.chunks || 1}></progress>
