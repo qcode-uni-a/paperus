@@ -12,9 +12,9 @@
 		"source": "git archive --format=zip -o dist/paperus-extension-source-$npm_package_version.zip HEAD"
 	},
 	"devDependencies": {
-		"@types/chrome": "^0.3.7",
+		"@types/chrome": "^0.3.9",
 		"esbuild": "^0.28.2",
-		"jsdom": "^31.0.0",
+		"jsdom": "^31.0.1",
 		"typescript": "^5.9.3"
 	}
 }
