@@ -23,7 +23,7 @@ jobs:
         project: [server, ml]
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.3.3  # no moving major tag; pin an exact version
+      - uses: astral-sh/setup-uv@v10.4.0  # no moving major tag; pin an exact version
       - run: |
           uv export --frozen --no-dev --no-emit-project --no-hashes -q > "$RUNNER_TEMP/requirements.txt"
           uvx pip-audit -r "$RUNNER_TEMP/requirements.txt" --disable-pip --no-deps
