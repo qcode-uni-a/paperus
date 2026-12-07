@@ -68,16 +68,22 @@
 	// administrators also without being members, switch them).
 	let server = $state<ServerAutomations | null>(null);
 	let switches = $state<Switches | null>(null);
+	// By id: the list loaded again gives the same group as a new object, which
+	// must not fetch its members and switches anew (and drop a message shown).
+	const selectedGroup = $derived(selected?.id);
+	const selectedLibrary = $derived(selected?.library_id);
 	$effect(() => {
 		getAutomations().then(({ data }) => (server = data?.server ?? null));
 	});
-	$effect(() => {
-		const library_id = selected?.library_id;
-		switches = null;
-		if (!library_id) return;
+	function fetchSwitches(library_id: string) {
 		getLibraryAutomations({ path: { library_id } }).then(({ data }) => {
-			if (selected?.library_id === library_id) switches = data ?? null;
+			if (selectedLibrary === library_id) switches = data ?? null;
 		});
+	}
+	$effect(() => {
+		const library_id = selectedLibrary;
+		switches = null;
+		if (library_id) fetchSwitches(library_id);
 	});
 
 	$effect(() => {
@@ -85,12 +91,12 @@
 	});
 
 	$effect(() => {
-		const id = selected?.id;
+		const id = selectedGroup;
 		members = [];
 		error = '';
 		if (!id) return;
 		listMembers({ path: { group_id: id } }).then(({ data }) => {
-			if (selected?.id === id) members = data ?? [];
+			if (selectedGroup === id) members = data ?? [];
 		});
 	});
 
@@ -102,6 +108,8 @@
 		error = result.error ? errorMessage(result.error) : '';
 		if (result.data) members = result.data;
 		await Promise.all([load(), loadOrganize()]);
+		// Who may switch them may have changed (e.g. one who took the group over).
+		if (selectedLibrary) fetchSwitches(selectedLibrary);
 	}
 
 	// People to add, found by name or username as one types (from two
@@ -270,7 +278,8 @@
 									value={member.direct_role ?? ''}
 									aria-label="Role of {shownName(member)}"
 									onchange={async (event) => {
-										const role = event.currentTarget.value as Role | '';
+										const picker = event.currentTarget;
+										const role = picker.value as Role | '';
 										await changed(
 											role
 												? await setMember({
@@ -281,6 +290,8 @@
 														path: { group_id: selected.id, user_id: member.user_id }
 													})
 										);
+										// Refused: back to the role they have.
+										if (error) picker.value = member.direct_role ?? '';
 									}}
 								>
 									{#if member.inherited_from}

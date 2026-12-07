@@ -210,3 +210,30 @@ test('a paper shared with a single person', async ({ page, browser }) => {
 	await a.context.close();
 	await b.context.close();
 });
+
+test('a role change refused says why, and the role stays', async ({ page, browser }) => {
+	// A person of their own, the only admin of a group of their own.
+	const lu = { username: unique('lu'), password: 'lu-password-e2e' };
+	const made = await page.request.post('/api/admin/users', { data: lu });
+	expect(made.status()).toBe(201);
+	const lab = unique('Lab ');
+	const group = await (
+		await page.request.post('/api/groups', {
+			data: { name: lab, admin_id: (await made.json()).id }
+		})
+	).json();
+	const { context, page: own } = await logIn(browser, lu.username, lu.password);
+	await own.goto(`/manage/groups?group=${group.id}`);
+	await expect(own.getByRole('heading', { name: lab, level: 2 })).toBeVisible();
+
+	const role = own.getByRole('combobox', { name: /^Role of/ });
+	// The groups are loaded again after it: the message stays all the same.
+	const reloaded = own.waitForResponse(
+		(r) => r.url().endsWith('/api/groups') && r.request().method() === 'GET'
+	);
+	await role.selectOption('reader');
+	await reloaded;
+	await expect(own.getByText('the group needs another admin first')).toBeVisible();
+	await expect(role).toHaveValue('admin');
+	await context.close();
+});
