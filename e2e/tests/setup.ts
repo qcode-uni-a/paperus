@@ -28,7 +28,9 @@ setup('first run: create the administrator', async ({ page }) => {
 	// And a first group, skipped too (the other tests start without one).
 	await expect(page.getByRole('heading', { name: 'A first group' })).toBeVisible();
 	await page.getByRole('button', { name: 'Skip' }).click();
-	await expect(page.getByRole('heading', { name: 'Nothing in the library yet' })).toBeVisible();
+	// The library: the first steps stay (without them it says "Nothing in the
+	// library yet", at most for a moment here, until they are loaded).
+	await expect(page.getByRole('heading', { name: 'Getting started' })).toBeVisible();
 
 	// Setting up again is refused.
 	const again = await page.request.post('/api/setup/admin', {
