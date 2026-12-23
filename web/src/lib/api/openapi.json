@@ -10325,6 +10325,7 @@
           "parts": {
             "items": {
               "type": "string",
+              "format": "binary",
               "contentMediaType": "application/octet-stream"
             },
             "type": "array",
@@ -10341,6 +10342,7 @@
         "properties": {
           "upload": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "Upload"
           }
@@ -10355,6 +10357,7 @@
         "properties": {
           "upload": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "Upload"
           },
@@ -10375,6 +10378,7 @@
               {
                 "items": {
                   "type": "string",
+                  "format": "binary",
                   "contentMediaType": "application/octet-stream"
                 },
                 "type": "array"
@@ -10396,6 +10400,7 @@
         "properties": {
           "upload": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "Upload"
           },
@@ -10422,6 +10427,7 @@
         "properties": {
           "upload": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "Upload"
           },
@@ -10440,6 +10446,7 @@
         "properties": {
           "upload": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "Upload"
           },
