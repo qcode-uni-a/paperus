@@ -48,7 +48,7 @@ Issues = "https://github.com/qcode-uni-a/paperus/issues"
 paperus = "paperus.cli:main"
 
 [build-system]
-requires = ["uv_build>=0.13,<0.14"]
+requires = ["uv_build>=0.13,<0.15"]
 build-backend = "uv_build"
 
 [tool.ruff]
