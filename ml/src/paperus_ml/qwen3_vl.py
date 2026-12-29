@@ -261,7 +261,7 @@ class _Shared:
             shared / "vision_encoder_fp16.onnx", intra_op_threads, device
         )
         self.table = np.load(shared / "embed_tokens_fp16.npy", mmap_mode="r")
-        self.tokenizer = Tokenizer.from_file(str(shared / "tokenizer.json"))
+        self.tokenizer = Tokenizer.from_file(str(shared / "tokenizer.json")).compile()
 
 
 _shared: weakref.WeakValueDictionary[tuple[str, ...], _Shared] = (

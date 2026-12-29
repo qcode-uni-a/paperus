@@ -22,7 +22,7 @@ dependencies = [
     "prometheus-client>=0.26.0",
     "pydantic-settings>=2.16.2",
     "pyyaml>=6.0.3",
-    "tokenizers>=0.23.3",
+    "tokenizers>=1.0.0",
     "uvicorn[standard]>=0.54.0",
 ]
 

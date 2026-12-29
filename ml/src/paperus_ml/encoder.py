@@ -9,7 +9,7 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 import onnxruntime
-from tokenizers import Encoding, Tokenizer
+from tokenizers import CompiledTokenizer, Encoding, Tokenizer, Truncation
 
 from paperus_ml import metrics
 from paperus_ml.device import CUDA, Device, providers, run_options
@@ -42,12 +42,12 @@ def open_session(
     return session, "cuda" if session.get_providers()[0] == CUDA else "cpu"
 
 
-def open_tokenizer(path: Path, max_tokens: int) -> Tokenizer:
+def open_tokenizer(path: Path, max_tokens: int) -> CompiledTokenizer:
     """Truncating to what the model reads; padding is done per batch."""
     tokenizer = Tokenizer.from_file(str(path))
-    tokenizer.enable_truncation(max_tokens)
-    tokenizer.no_padding()
-    return tokenizer
+    tokenizer.truncation = Truncation(max_length=max_tokens)
+    tokenizer.padding = None
+    return tokenizer.compile()
 
 
 def model_inputs(
